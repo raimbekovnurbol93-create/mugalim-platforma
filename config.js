@@ -4,7 +4,7 @@
  */
 window.APP_CONFIG = {
   // Google Apps Script Web App (/exec) API шилтемеси
-  API_URL: "https://script.google.com/macros/s/AKfycbw9APi5_GXz4j4-r12Q8zjy9OfsknJi3y9IsgoL7bT7ab7yvCePy41wpwVKTni2bYsGiw/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbyWCy0dVJ1TRRckDujEMX9Itnme98uGCumFYaGocfl4VwfI8WiR2ez_n8Tf3WsfTFCC/exec",
 
   // Платформанын аталышы жана сүрөттөмөсү
   SITE_TITLE: "Билим текчеси",
