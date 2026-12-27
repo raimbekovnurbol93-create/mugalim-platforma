@@ -16,7 +16,7 @@ window.APP_CONFIG = {
   ILIM_JOLU_LABEL: "Илим жолу",
 
   TELEGRAM_CHANNEL_URL: "https://t.me/bilimtekchesi",
-  TELEGRAM_CHANNEL_LABEL: "Telegram канал",
+  TELEGRAM_CHANNEL_LABEL: "Telegram топ",
 
   // Бир баракта көрсөтүлүүчү материалдардын саны
   ITEMS_PER_PAGE: 12,
