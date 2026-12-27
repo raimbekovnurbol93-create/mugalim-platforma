@@ -46,19 +46,23 @@ function sortTelegramFiles() {
       }
     }
 
-    // 2. Түрүн аныктоо
+    // 2. Түрүн аныктоо (презентация/көргөзмө/шпаргалка ачкыч сөздөрү .html текшерүүсүнөн мурун каралат)
     let matchedType = null;
     if (/(?:^|[^а-яёөүңa-z0-9])(?:кейс(?:тер|ти|те|и)?|case)(?=$|[^а-яёөүңa-z0-9])/i.test(lowerName)) {
       matchedType = 'Кейс';
     } else if (/(?:^|[^а-яёөүңa-z0-9])(?:бланк(?:ы|тар|тары|а)?|шаблон(?:дор|дору|у)?|форма(?:сы|лар|лары)?)(?=$|[^а-яёөүңa-z0-9])/i.test(lowerName)) {
       matchedType = 'Бланк';
+    } else if (/презентация|слайд|slide/.test(lowerName)) {
+      matchedType = 'Презентация';
+    } else if (/көргөзмө|шпаргалка|сүрөт|плакат|схема|карточка/.test(lowerName)) {
+      matchedType = 'Көргөзмө_куралдар';
     } else if (/тест|оюн|викторина|квиз|quiz|game/.test(lowerName) || ['html', 'json'].includes(ext)) {
       matchedType = 'Оюндар_жана_тесттер';
-    } else if (/презентация|слайд|slide/.test(lowerName) || ['pptx', 'ppt', 'key'].includes(ext)) {
+    } else if (['pptx', 'ppt', 'key'].includes(ext)) {
       matchedType = 'Презентация';
     } else if (/видео|ролик|мультик|video/.test(lowerName) || ['mp4', 'mov', 'avi', 'mkv', 'webm'].includes(ext)) {
       matchedType = 'Видеолор';
-    } else if (/көргөзмө|сүрөт|плакат|схема|карточка/.test(lowerName) || ['jpg', 'jpeg', 'png', 'webp', 'svg'].includes(ext)) {
+    } else if (['jpg', 'jpeg', 'png', 'webp', 'svg'].includes(ext)) {
       matchedType = 'Көргөзмө_куралдар';
     } else if (/план|конспект|ктп|программа/.test(lowerName) || ['docx', 'doc', 'pdf', 'txt'].includes(ext)) {
       matchedType = 'Сабак_пландары';
