@@ -30,11 +30,38 @@ function sortTelegramFiles() {
     'Оюндар_жана_тесттер': '#Оюн #Тест'
   };
 
+  // Telegram_База_Каталогу таблицасында мурун бар файл аттарын чогултуу (B тилкеси — "Файлдын аталышы")
+  const existingNames = new Set();
+  const lastRow = sheet.getLastRow();
+  if (lastRow >= 2) {
+    const nameValues = sheet.getRange(2, 2, lastRow - 1, 1).getValues();
+    for (let i = 0; i < nameValues.length; i++) {
+      const existingName = String(nameValues[i][0] || '').trim().toLowerCase();
+      if (existingName) {
+        existingNames.add(existingName);
+      }
+    }
+  }
+
   const files = inboxFolder.getFiles();
   while (files.hasNext()) {
     const file = files.next();
     const fileName = file.getName();
-    const lowerName = fileName.toLowerCase();
+    const trimmedName = fileName.trim();
+    const lowerName = trimmedName.toLowerCase();
+
+    // 0.1. "~$" же "." менен башталган убактылуу/жашыруун файлдарды өткөрүп жиберүү
+    if (trimmedName.startsWith('~$') || trimmedName.startsWith('.')) {
+      Logger.log('Убактылуу файл өткөрүлдү: ' + fileName);
+      continue;
+    }
+
+    // 0.2. Ушул эле аттагы файл таблицада мурун бар болсо, кайра кошпой өткөрүп жиберүү
+    if (existingNames.has(lowerName)) {
+      Logger.log('Дубликат файл өткөрүлдү (таблицада мурун бар): ' + fileName);
+      continue;
+    }
+
     const ext = fileName.includes('.') ? fileName.split('.').pop().toLowerCase() : '';
 
     // 1. Предметти аныктоо
@@ -105,6 +132,7 @@ function sortTelegramFiles() {
       hashtagText,
       'Жарыялана элек'
     ]);
+    existingNames.add(lowerName);
   }
 
   try {
