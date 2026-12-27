@@ -1,6 +1,6 @@
 /**
- * Мугалимдер платформасы — борбордук конфигурация файлы.
- * GitHub Pages'ке жүктөөдөн мурун төмөнкү шилтемелерди өзүңүздүн маалыматтарга алмаштырыңыз.
+- Мугалимдер платформасы — борбордук конфигурация файлы.
+- GitHub Pages'ке жүктөөдөн мурун төмөнкү шилтемелерди өзүңүздүн маалыматтарга алмаштырыңыз.
  */
 window.APP_CONFIG = {
   // Google Apps Script Web App (/exec) API шилтемеси
@@ -15,7 +15,7 @@ window.APP_CONFIG = {
   ILIM_JOLU_URL: "https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/",
   ILIM_JOLU_LABEL: "Илим жолу",
 
-  TELEGRAM_CHANNEL_URL: "https://t.me/",
+  TELEGRAM_CHANNEL_URL: "https://t.me/bilimtekchesi",
   TELEGRAM_CHANNEL_LABEL: "Telegram канал",
 
   // Бир баракта көрсөтүлүүчү материалдардын саны
