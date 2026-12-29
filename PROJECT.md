@@ -12,12 +12,15 @@ mugalim-platforma/
 ├── config.js           # API шилтемеси жана каналдардын жөндөөлөрү
 ├── PROJECT.md          # Долбоор боюнча кыскача нускама
 └── apps-script/
-    └── Code.gs         # Google Drive сорттоо + doGet() JSON API коду
+    └── Code.gs         # Google Drive сорттоо + Telegram (@bilimtekchesi) жөнөтүү + LockService + doGet() JSON API
 ```
 
 ## Google Apps Script API (`apps-script/Code.gs`)
 
-- `sortTelegramFiles()` — `00_ЖАНЫ_ФАЙЛДАР` папкасындагы файлдарды предмет жана түрү боюнча сорттоп, Google Sheets таблицасына жазат.
+- `sortTelegramFiles()` — `LockService` коргоосу менен `00_ЖАНЫ_ФАЙЛДАР` папкасындагы файлдарды предмет жана түрү боюнча сорттоп, Google Sheets таблицасына жазат жана `AUTO_PUBLISH_ON_SORT = true` болгондо дароо `@bilimtekchesi` топиктерине жөнөтөт.
+- `publishOldFilesToTelegram(maxPerRun)` — таблицада мурун түшкөн, бирок статусу `Жарыяланды` эмес саптарды (демейки боюнча 15 файлдан) `LockService` коргоосу менен `@bilimtekchesi` топиктерине жөнөтүп, статусун жаңыртат.
+- `sendToTelegramTopic_(item)` — категорияга ылайык `message_thread_id` топигин (`Презентация: 2`, `Сабак_пландары: 4`, `Видеолор: 6`, `Көргөзмө_куралдар: 11`, `Кейс: 14`, `Оюндар_жана_тесттер: 17`, `Аныкталган жок: 20`, `Бланк: 23`) аныктап, 45 МБ чейинки файлдарды тиркеп (`sendDocument` / `sendVideo`), андан чоң файлдарды Google Drive шилтемеси менен (`sendMessage`) жөнөтөт.
+- `testTelegramConnection()` — боттун токени жана байланышы туура экенин `getMe` аркылуу текшерет.
 - `doGet()` — таблицанын 1-барагындагы маалыматтарды JSON түрүндө кайтарат (`CacheService` аркылуу 5 мүнөт / 300 сек кэштелет):
 
 ```json
@@ -37,6 +40,14 @@ mugalim-platforma/
   ]
 }
 ```
+
+## Telegram ботун коопсуз туташтыруу (`Script Properties`)
+
+Коопсуздук үчүн Telegram Bot Token эч качан ачык GitHub репозиторийине жазылбайт:
+1. Google Apps Script редакторунда **Project Settings (⚙️) → Script Properties → Add script property** бөлүмүн ачыңыз.
+2. **Property:** `TELEGRAM_BOT_TOKEN` | **Value:** `@BotFather` берген так латын (ASCII) токениңизди коюп сактаңыз.
+3. Редактордон `testTelegramConnection` функциясын 1 жолу иштетип, логдон бот ийгиликтүү туташканын текшериңиз.
+4. Эски «Жарыялана элек» материалдарды жөнөтүү үчүн `publishOldFilesToTelegram` функциясын иштетиңиз; автоматтык сорттоо + жөнөтүү үчүн `sortTelegramFiles` функциясына убакыт триггерин (мисалы, ар 10–15 мүнөт) коюңуз.
 
 ## Ишке киргизүү (GitHub Pages)
 
@@ -68,6 +79,11 @@ mugalim-platforma/
 
 ## Прогресс журналы
 
+- **2026-12-29 — `Code.gs` файлына Telegram (`@bilimtekchesi`) топиктерине жөнөтүү жана `LockService` кошулду:**
+  - `sortTelegramFiles()` жана `publishOldFilesToTelegram()` функциялары `LockService.getScriptLock()` менен корголду (катарлаш иштеп дубликат жасап жиберүүнүн алдын алат).
+  - `@bilimtekchesi` группасынын бардык 8 топиги (`2, 4, 6, 11, 14, 17, 20, 23`) `TELEGRAM_TOPIC_IDS` картасына туташтырылды; `sendToTelegramTopic_()` PDF/документтерди `sendDocument`, `.mp4` видеолорду `sendVideo` (`supports_streaming: true`), ал эми 45 МБдан чоң файлдарды Google Drive шилтемеси менен `sendMessage` аркылуу жөнөтөт.
+  - Bot Token коопсуз сакталышы үчүн `PropertiesService.getScriptProperties().getProperty('TELEGRAM_BOT_TOKEN')` механизми жана `testTelegramConnection()` текшерүү функциясы кошулду.
+  - Бардык PDF сорттоо эрежелери жана `doGet()` JSON API толук сакталды.
 - **2026-12-29 — Толук PDF пакет + 720p видео стандартына өтүү:**
   - Жаңы «1 тема → PDF пакет + 720p видео» стандарты бекитилди: сабак планы + шпаргалка (`.pdf`), кейс карточкалары (`.pdf`), көргөзмө курал (`.pdf`), презентация (`.pdf`, зарыл болгондо гана кошумча `.pptx`) жана окуу видеосу (`.mp4` — 720p, H.264, CRF 23).
   - `apps-script/Code.gs` жаңыртылды: `.pdf` файлдар ачкыч сөз боюнча так категорияларга (`Презентация`, `Кейс`, `Бланк`, `Сабак_пландары`, `Көргөзмө_куралдар`, `Оюндар_жана_тесттер`) бөлүнөт (`сабак_планы_жана_шпаргалка.pdf` → `Сабак_пландары`), ал эми `doGet()` бардык `.pdf` файлдар үчүн `previewUrl` жана түз `downloadUrl` берет.
