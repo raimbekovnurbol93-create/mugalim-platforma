@@ -20,7 +20,7 @@ window.APP_CONFIG = {
 
   // 🎬 «❓ Нускама» модалынын ичиндеги видео шилтемеси (YouTube «Доступ по ссылке» же Google Drive /preview).
   // Бул видео каталогко жана Telegram'га кошулбайт; бош калса «жакында кошулат» эскертүүсү чыгат.
-  GUIDE_VIDEO_URL: "",
+  GUIDE_VIDEO_URL: "https://drive.google.com/file/d/1BbiCtIW3VajHEgvJdCeAWl5idIx7k_3s/preview",
 
   // Бир баракта көрсөтүлүүчү материалдардын саны
   ITEMS_PER_PAGE: 12,
