@@ -363,6 +363,29 @@
       border-color: var(--border-strong);
     }
 
+    .btn-guide {
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-guide:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-guide {
+      background: rgba(20, 184, 166, 0.16);
+      border-color: rgba(45, 212, 191, 0.55);
+      color: #5eead4;
+    }
+
+    [data-theme="dark"] .btn-guide:hover {
+      background: #0d9488;
+      border-color: #14b8a6;
+      color: #ffffff;
+    }
+
     /* ===== Hero ===== */
     .hero {
       padding: 16px 0 12px;
@@ -439,16 +462,28 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 2px;
+      gap: 3px;
       margin: 0 0 16px;
-      padding: 7px 14px;
-      border-radius: 10px;
+      padding: 9px 16px;
+      max-width: 100%;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 16px rgba(7, 24, 42, 0.12);
       font-size: 12.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.97);
-      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.98);
+      line-height: 1.45;
+      text-shadow: 0 1px 2px rgba(7, 24, 42, 0.18);
+    }
+
+    [data-theme="dark"] .hero-author {
+      background: rgba(15, 23, 42, 0.34);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
     }
 
     .hero-actions {
@@ -466,20 +501,41 @@
     .hero-btn-ilim {
       background: #ffffff;
       color: #0d4f7c;
+      box-shadow: 0 4px 14px rgba(7, 24, 42, 0.14);
     }
 
     .hero-btn-ilim:hover {
       background: #eef6ff;
     }
 
+    [data-theme="dark"] .hero-btn-ilim {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0b253f;
+    }
+
     .hero-btn-tg {
       background: rgba(255, 255, 255, 0.16);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 4px 14px rgba(7, 24, 42, 0.12);
     }
 
     .hero-btn-tg:hover {
       background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+
+    [data-theme="dark"] .hero-btn-tg {
+      background: rgba(15, 23, 42, 0.34);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+
+    [data-theme="dark"] .hero-btn-tg:hover {
+      background: rgba(15, 23, 42, 0.5);
+      border-color: rgba(255, 255, 255, 0.42);
     }
 
     .hero-visual {
@@ -1330,12 +1386,335 @@
         max-width: 320px;
       }
     }
+
+    /* ===== 2D Animated Guide Modal ===== */
+    .guide-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(9, 15, 28, 0.72);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .guide-modal.open {
+      display: flex;
+    }
+
+    .guide-dialog {
+      width: min(1020px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 20px;
+      border: 1.5px solid var(--crimson);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
+    }
+
+    .guide-head {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .guide-head h2 {
+      margin: 0 0 3px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .guide-head p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .guide-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .guide-close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+
+    .guide-body {
+      padding: 20px 18px 20px;
+    }
+
+    .guide-flow {
+      display: grid;
+      grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .guide-step {
+      position: relative;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 12px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      animation: btGuideGlow 8s ease-in-out infinite;
+    }
+
+    .guide-step[data-step="1"] { animation-delay: 0s; }
+    .guide-step[data-step="2"] { animation-delay: 2s; }
+    .guide-step[data-step="3"] { animation-delay: 4s; }
+    .guide-step[data-step="4"] { animation-delay: 6s; }
+
+    .guide-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .guide-step-num {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    [data-theme="dark"] .guide-step-num {
+      color: #062825;
+    }
+
+    .guide-svg-box {
+      width: 100%;
+      max-width: 144px;
+      aspect-ratio: 10 / 7;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
+
+    .guide-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .guide-step h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .guide-step p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .guide-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .guide-arrow svg {
+      width: 28px;
+      height: 24px;
+      overflow: visible;
+    }
+
+    .guide-dash {
+      stroke-dasharray: 5 4;
+      animation: btGuideDash 1.4s linear infinite;
+    }
+
+    .guide-arrow-head {
+      animation: btGuideNudge 1.6s ease-in-out infinite;
+    }
+
+    .guide-bob {
+      animation: btGuideBob 2.3s ease-in-out infinite;
+    }
+
+    .guide-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: btGuidePulse 2s ease-in-out infinite;
+    }
+
+    .guide-fly {
+      animation: btGuideFly 2.4s ease-in-out infinite;
+    }
+
+    .guide-tip-bar {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes btGuideDash {
+      from { stroke-dashoffset: 18; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes btGuideNudge {
+      0%, 100% { transform: translateX(0); opacity: 0.78; }
+      50% { transform: translateX(3px); opacity: 1; }
+    }
+
+    @keyframes btGuideGlow {
+      0%, 22%, 100% { border-color: var(--border); box-shadow: var(--shadow-sm); }
+      10% { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-md); }
+    }
+
+    @keyframes btGuideBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    @keyframes btGuidePulse {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes btGuideFly {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(3px, -3px); }
+    }
+
+    @media (max-width: 820px) {
+      .guide-flow {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .guide-step {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        padding: 12px 12px 12px 42px;
+        gap: 12px;
+      }
+
+      .guide-step-num {
+        top: 50%;
+        left: 9px;
+        transform: translateY(-50%);
+      }
+
+      .guide-svg-box {
+        width: 84px;
+        min-width: 84px;
+        max-width: 84px;
+      }
+
+      .guide-step-text {
+        min-width: 0;
+      }
+
+      .guide-arrow {
+        height: 22px;
+      }
+
+      .guide-arrow svg {
+        transform: rotate(90deg);
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .guide-head {
+        padding: 14px 15px;
+      }
+
+      .guide-head h2 {
+        font-size: 18px;
+      }
+
+      .guide-body {
+        padding: 14px 12px 16px;
+      }
+
+      .guide-step {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px 12px;
+      }
+
+      .guide-step-num {
+        top: 9px;
+        left: 9px;
+        transform: none;
+      }
+
+      .guide-svg-box {
+        width: 118px;
+        max-width: 118px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .guide-step,
+      .guide-dash,
+      .guide-arrow-head,
+      .guide-bob,
+      .guide-pulse,
+      .guide-fly {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Билим текчеси">
+      <a href="#top" id="brandLink" class="brand" aria-label="Билим текчеси">
         <div class="brand-mark" aria-hidden="true">📚</div>
         <div class="brand-text">
           <div class="brand-title" id="headerTitle">Билим текчеси</div>
@@ -1353,7 +1732,11 @@
         <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Түнкү режимге өтүү" title="Түнкү / Күндүзгү режим">🌙</button>
 
         <nav class="header-actions" aria-label="Ыкчам шилтемелер">
-          <a id="navIlimBtn" class="btn btn-sm btn-ilim" href="https://ilimjolu.kg" target="_blank" rel="noopener noreferrer" title="Илим жолу">
+          <button type="button" id="guideOpenBtn" class="btn btn-sm btn-guide" title="Колдонуу нускамасы">
+            <span aria-hidden="true">❓</span>
+            <span id="guideBtnLabel">Нускама</span>
+          </button>
+          <a id="navIlimBtn" class="btn btn-sm btn-ilim" href="https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/" target="_blank" rel="noopener noreferrer" title="Илим жолу">
             <span aria-hidden="true">🧭</span>
             <span class="btn-icon-label" id="navIlimLabel">Илим жолу</span>
           </a>
@@ -1376,9 +1759,9 @@
             <p class="hero-desc" id="heroDesc">
               Сабак пландары, презентациялар, видеолор, көргөзмө куралдар, кейстер, бланктар, оюндар жана тесттер — предмет, класс жана түрү боюнча ыкчам табыңыз.
             </p>
-            <p class="hero-author" id="heroAuthor"><span>✍️ Түзүүчү: Раимбеков Нурбол</span><span>Талас шаары, Абдыкерим Сыдыков атындагы №4 мектеби</span></p>
+            <p class="hero-author" id="heroAuthor"><span>👨🏻‍🏫 Түзүүчү: Раимбеков Нурбол</span><span>Талас шаары, Абдыкерим Сыдыков атындагы №4 мектеби</span></p>
             <div class="hero-actions">
-              <a id="heroIlimBtn" class="btn hero-btn-ilim" href="https://ilimjolu.kg" target="_blank" rel="noopener noreferrer">
+              <a id="heroIlimBtn" class="btn hero-btn-ilim" href="https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/" target="_blank" rel="noopener noreferrer">
                 <span aria-hidden="true">🧭</span>
                 <span id="heroIlimLabel">Илим жолу</span>
               </a>
@@ -1584,11 +1967,133 @@
         <div class="footer-author" id="footerAuthor"><div>Түзүүчү: Раимбеков Нурбол</div><div>Талас шаары, Абдыкерим Сыдыков атындагы №4 мектеби</div></div>
       </div>
       <div class="footer-links">
-        <a id="footerIlimBtn" class="btn btn-sm btn-ghost" href="https://ilimjolu.kg" target="_blank" rel="noopener noreferrer">🧭 Илим жолу</a>
+        <a id="footerIlimBtn" class="btn btn-sm btn-ghost" href="https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/" target="_blank" rel="noopener noreferrer">🧭 Илим жолу</a>
         <a id="footerTgBtn" class="btn btn-sm btn-ghost" href="https://t.me/bilimtekchesi" target="_blank" rel="noopener noreferrer">✈️ Telegram топ</a>
       </div>
     </div>
   </footer>
+
+  <!-- 2D Анимациялык «Колдонуу нускамасы» модалдык терезеси -->
+  <div id="guideModal" class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="guide-dialog">
+      <div class="guide-head">
+        <div>
+          <h2 id="guideModalTitle">📖 Колдонуу нускамасы</h2>
+          <p id="guideModalSub">«Билим текчеси» каталогунан материалдарды 4 кадамда табуу схемасы</p>
+        </div>
+        <button type="button" id="guideCloseBtn" class="btn btn-sm guide-close-btn">✖ Жабуу</button>
+      </div>
+      <div class="guide-body">
+        <div class="guide-flow" role="list">
+          <article class="guide-step" data-step="1" role="listitem">
+            <span class="guide-step-num" aria-hidden="true">1</span>
+            <div class="guide-svg-box" aria-hidden="true">
+              <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="12" width="38" height="16" rx="8" fill="#c81e3a" class="guide-pulse"/>
+                <rect x="50" y="12" width="34" height="16" rx="8" fill="#0d5c78" opacity="0.22"/>
+                <rect x="88" y="12" width="24" height="16" rx="8" fill="#0d9488" opacity="0.26"/>
+                <rect x="10" y="38" width="46" height="16" rx="6" fill="#0d5c78" opacity="0.14" stroke="#0d5c78" stroke-width="1.5"/>
+                <rect x="64" y="38" width="46" height="16" rx="6" fill="#0d9488" opacity="0.16" stroke="#0d9488" stroke-width="1.5"/>
+                <rect x="10" y="60" width="100" height="14" rx="6" fill="#0d5c78" opacity="0.1" stroke="#c81e3a" stroke-width="1.2"/>
+                <path d="M18 46h22M72 46h22M20 67h50" stroke="#0d5c78" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <path d="M46 44l3 3 3-3M100 44l3 3 3-3" stroke="#0d5c78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="guide-step-text">
+              <h3 id="guideS1Title">Предмет, класс же категорияны тандаңыз</h3>
+              <p id="guideS1Desc">«Сабак планы», «Презентация», «Видео» чиптери же фильтрлер аркылуу багытты тандаңыз.</p>
+            </div>
+          </article>
+
+          <div class="guide-arrow" aria-hidden="true">
+            <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="guide-dash"/>
+              <path d="M18 6l7 6-7 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="guide-arrow-head"/>
+            </svg>
+          </div>
+
+          <article class="guide-step" data-step="2" role="listitem">
+            <span class="guide-step-num" aria-hidden="true">2</span>
+            <div class="guide-svg-box" aria-hidden="true">
+              <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="16" width="100" height="24" rx="10" fill="#0d5c78" opacity="0.12" stroke="#c81e3a" stroke-width="1.8"/>
+                <g class="guide-pulse">
+                  <circle cx="26" cy="28" r="6" stroke="#c81e3a" stroke-width="2.2"/>
+                  <line x1="30.5" y1="32.5" x2="35" y2="37" stroke="#c81e3a" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <path d="M42 28h50" stroke="#0d5c78" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+                <rect x="14" y="50" width="42" height="18" rx="9" fill="#0d9488" opacity="0.2" stroke="#0d9488" stroke-width="1.3"/>
+                <rect x="62" y="50" width="44" height="18" rx="9" fill="#0d5c78" opacity="0.16" stroke="#0d5c78" stroke-width="1.3"/>
+                <path d="M24 59h22M72 59h24" stroke="#0d5c78" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+              </svg>
+            </div>
+            <div class="guide-step-text">
+              <h3 id="guideS2Title">Тема же #хэштег боюнча издеңиз</h3>
+              <p id="guideS2Desc">Издөө талаасына сабактын атын, классты же #хэштег жазып заматта табыңыз.</p>
+            </div>
+          </article>
+
+          <div class="guide-arrow" aria-hidden="true">
+            <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="guide-dash"/>
+              <path d="M18 6l7 6-7 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="guide-arrow-head"/>
+            </svg>
+          </div>
+
+          <article class="guide-step" data-step="3" role="listitem">
+            <span class="guide-step-num" aria-hidden="true">3</span>
+            <div class="guide-svg-box" aria-hidden="true">
+              <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="10" width="54" height="64" rx="8" fill="#0d5c78" opacity="0.14" stroke="#0d5c78" stroke-width="1.8"/>
+                <path d="M28 24h34M28 34h28M28 44h32" stroke="#0d5c78" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+                <rect x="26" y="54" width="38" height="12" rx="5" fill="#0d9488"/>
+                <g class="guide-bob">
+                  <circle cx="88" cy="44" r="18" fill="#0d9488" opacity="0.18" stroke="#0d9488" stroke-width="1.8"/>
+                  <line x1="88" y1="34" x2="88" y2="50" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M81 44l7 7 7-7" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="guide-step-text">
+              <h3 id="guideS3Title">Материалды ачыңыз же жүктөп алыңыз</h3>
+              <p id="guideS3Desc">Карточкадагы «Ачуу / Жүктөп алуу» же PDF/Word баскычын басып сабакка колдонуңуз.</p>
+            </div>
+          </article>
+
+          <div class="guide-arrow" aria-hidden="true">
+            <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="guide-dash"/>
+              <path d="M18 6l7 6-7 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="guide-arrow-head"/>
+            </svg>
+          </div>
+
+          <article class="guide-step" data-step="4" role="listitem">
+            <span class="guide-step-num" aria-hidden="true">4</span>
+            <div class="guide-svg-box" aria-hidden="true">
+              <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="22" width="46" height="44" rx="10" fill="#0d9488" opacity="0.2" stroke="#0d9488" stroke-width="1.8"/>
+                <circle cx="35" cy="44" r="12" stroke="#0d5c78" stroke-width="2"/>
+                <polygon points="35,35 39,44 35,53 31,44" fill="#c81e3a"/>
+                <g class="guide-fly">
+                  <rect x="64" y="18" width="44" height="44" rx="10" fill="#0088cc" opacity="0.18" stroke="#0088cc" stroke-width="1.8"/>
+                  <path d="M74 40l24-10-6 22-7-6-5 4 1-7 11-9-13 8-5-2z" fill="#0088cc"/>
+                </g>
+              </svg>
+            </div>
+            <div class="guide-step-text">
+              <h3 id="guideS4Title">«Илим жолу» жана Telegram'га өтүңүз</h3>
+              <p id="guideS4Desc">Жогорку баскычтар аркылуу интерактивдүү оюндарга жана мугалимдер тобуна кошулуңуз.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="guide-tip-bar">
+          <span id="guideTipText">💡 Кеңеш: Карточкадагы каалаган #хэштегти бассаңыз, ошол темага тиешелүү бардык материалдар дароо чыпкаланат.</span>
+          <button type="button" id="guideOkBtn" class="btn btn-sm btn-primary">✅ Түшүндүм</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="./config.js"></script>
   <script>
@@ -1599,7 +2104,7 @@
         API_URL: "БУЛ_ЖЕРГЕ_EXEC_ШИЛТЕМЕҢДИ_ЧАПТА",
         SITE_TITLE: "Билим текчеси",
         SITE_SUBTITLE: "Окуу материалдарынын бирдиктүү санарип каталогу",
-        ILIM_JOLU_URL: "https://ilimjolu.kg",
+        ILIM_JOLU_URL: "https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/",
         ILIM_JOLU_LABEL: "Илим жолу",
         TELEGRAM_CHANNEL_URL: "https://t.me/bilimtekchesi",
         TELEGRAM_CHANNEL_LABEL: "Telegram топ",
@@ -1665,6 +2170,21 @@
           errorApi: (reason) => `Telegram_База_Каталогу API'синен маалымат алынган жок (${reason}). Интернетти же Apps Script Web App "Anyone" режиминде жарыяланганын текшериңиз.`,
           themeToDark: "Түнкү режимге өтүү",
           themeToLight: "Күндүзгү режимге өтүү",
+          guideBtn: "Нускама",
+          guideBtnTitle: "Колдонуу нускамасын ачуу",
+          guideModalTitle: "📖 Колдонуу нускамасы",
+          guideModalSub: "«Билим текчеси» каталогунан материалдарды 4 кадамда табуу схемасы",
+          guideClose: "✖ Жабуу",
+          guideS1Title: "Предмет, класс же категорияны тандаңыз",
+          guideS1Desc: "«Сабак планы», «Презентация», «Видео» чиптери же фильтрлер аркылуу багытты белгилеңиз.",
+          guideS2Title: "Тема же #хэштег боюнча издеңиз",
+          guideS2Desc: "Издөө талаасына сабактын атын, классты же #хэштег жазып керектүү файлды заматта табыңыз.",
+          guideS3Title: "Материалды ачыңыз же жүктөп алыңыз",
+          guideS3Desc: "Карточкадагы «Ачуу / Жүктөп алуу» же PDF көрүү / Word жүктөө баскычын колдонуңуз.",
+          guideS4Title: "«Илим жолу» жана Telegram'га өтүңүз",
+          guideS4Desc: "Жогорку же башкы беттеги баскычтар аркылуу интерактивдүү оюндарга жана мугалимдер тобуна өтүңүз.",
+          guideTipText: "💡 Кеңеш: Карточкадагы каалаган #хэштегти бассаңыз, ошол темага тиешелүү бардык материалдар дароо чыпкаланат.",
+          guideOkBtn: "✅ Түшүндүм",
           categories: {
             "": "Баары",
             "Сабак_пландары": "Сабак планы",
@@ -1683,8 +2203,8 @@
           heroKicker: "✨ Учебные материалы для учителей",
           heroTitle: "Билим текчеси",
           heroDesc: "Планы уроков, презентации, видео, наглядные пособия, кейсы, бланки, игры и тесты — быстрый поиск по предмету, классу и типу.",
-          authorLine1: "Автор: Раимбеков Нурбол",
-          authorLine2: "г. Талас, школа №4 им. Абдыкерима Сыдыкова",
+          authorLine1: "Создатель: Раимбеков Нурбол",
+          authorLine2: "г. Талас, школа №4 имени Абдыкерима Сыдыкова",
           ilimLabel: "Илим жолу",
           tgLabel: "Telegram группа",
           tgShort: "Telegram",
@@ -1731,6 +2251,21 @@
           errorApi: (reason) => `Не удалось получить данные из API Telegram_База_Каталогу (${reason}). Проверьте интернет или доступ «Anyone» в Apps Script Web App.`,
           themeToDark: "Переключить на ночной режим",
           themeToLight: "Переключить на дневной режим",
+          guideBtn: "Инструкция",
+          guideBtnTitle: "Открыть инструкцию по использованию",
+          guideModalTitle: "📖 Инструкция по использованию",
+          guideModalSub: "Как быстро найти учебные материалы в «Билим текчеси» за 4 шага",
+          guideClose: "✖ Закрыть",
+          guideS1Title: "Выберите предмет, класс или категорию",
+          guideS1Desc: "Нажмите чип («План урока», «Презентация», «Видео») или укажите предмет и класс в фильтрах.",
+          guideS2Title: "Найдите по теме или #хэштегу",
+          guideS2Desc: "Введите название урока, класс или #хэштег в строку поиска для мгновенного отбора.",
+          guideS3Title: "Откройте или скачайте материал",
+          guideS3Desc: "Нажмите «Открыть / Скачать» (или просмотр PDF / скачать Word) на карточке файла.",
+          guideS4Title: "Переходите в «Илим жолу» и Telegram",
+          guideS4Desc: "Через верхние кнопки переходите к интерактивным играм и в Telegram-канал учителей.",
+          guideTipText: "💡 Совет: нажмите на любой #хэштег в карточке — каталог сразу отфильтрует похожие материалы.",
+          guideOkBtn: "✅ Понятно",
           categories: {
             "": "Все",
             "Сабак_пландары": "План урока",
@@ -1749,8 +2284,8 @@
           heroKicker: "✨ Teaching Resources for Educators",
           heroTitle: "Bilim Tekchesi",
           heroDesc: "Lesson plans, presentations, videos, visual aids, case studies, templates, games, and quizzes — find resources quickly by subject, grade, and type.",
-          authorLine1: "Creator: Raimbekov Nurbol",
-          authorLine2: "Talas, School No. 4 named after Abdykerim Sydykov",
+          authorLine1: "Creator: Nurbol Raimbekov",
+          authorLine2: "Talas, Abdykerim Sydykov School No. 4",
           ilimLabel: "Ilim Jolu",
           tgLabel: "Telegram Group",
           tgShort: "Telegram",
@@ -1797,6 +2332,21 @@
           errorApi: (reason) => `Could not load data from Telegram_База_Каталогу API (${reason}). Check your connection or ensure the Apps Script Web App is deployed for "Anyone".`,
           themeToDark: "Switch to Night Mode",
           themeToLight: "Switch to Day Mode",
+          guideBtn: "Guide",
+          guideBtnTitle: "Open user guide",
+          guideModalTitle: "📖 User Guide",
+          guideModalSub: "Find classroom resources in Bilim Tekchesi in 4 simple steps",
+          guideClose: "✖ Close",
+          guideS1Title: "Pick Subject, Grade, or Category",
+          guideS1Desc: "Tap a category chip (Lesson Plan, Presentation, Video) or filter by subject and grade.",
+          guideS2Title: "Search by Topic or #Hashtag",
+          guideS2Desc: "Type a lesson topic, grade, or #hashtag in the search box for instant results.",
+          guideS3Title: "Preview or Download Material",
+          guideS3Desc: "Click «Open / Download» (or View PDF / Download Word) on any resource card.",
+          guideS4Title: "Explore Ilim Jolu & Telegram",
+          guideS4Desc: "Use the quick links to launch interactive games or join the teachers' Telegram channel.",
+          guideTipText: "💡 Tip: Click any #hashtag on a card to instantly filter all related teaching resources.",
+          guideOkBtn: "✅ Got it",
           categories: {
             "": "All",
             "Сабак_пландары": "Lesson Plan",
@@ -1921,12 +2471,30 @@
         sort: "newest",
         updatedAt: null,
         usingDemo: false,
-        lastErrorReason: null
+        lastErrorReason: null,
+        lastErrorKey: null
       };
 
       const el = {
         themeColorMeta: document.getElementById("themeColorMeta"),
         themeToggleBtn: document.getElementById("themeToggleBtn"),
+        brandLink: document.getElementById("brandLink"),
+        guideOpenBtn: document.getElementById("guideOpenBtn"),
+        guideBtnLabel: document.getElementById("guideBtnLabel"),
+        guideModal: document.getElementById("guideModal"),
+        guideModalTitle: document.getElementById("guideModalTitle"),
+        guideModalSub: document.getElementById("guideModalSub"),
+        guideCloseBtn: document.getElementById("guideCloseBtn"),
+        guideOkBtn: document.getElementById("guideOkBtn"),
+        guideS1Title: document.getElementById("guideS1Title"),
+        guideS1Desc: document.getElementById("guideS1Desc"),
+        guideS2Title: document.getElementById("guideS2Title"),
+        guideS2Desc: document.getElementById("guideS2Desc"),
+        guideS3Title: document.getElementById("guideS3Title"),
+        guideS3Desc: document.getElementById("guideS3Desc"),
+        guideS4Title: document.getElementById("guideS4Title"),
+        guideS4Desc: document.getElementById("guideS4Desc"),
+        guideTipText: document.getElementById("guideTipText"),
         langButtons: Array.from(document.querySelectorAll(".lang-btn")),
         headerTitle: document.getElementById("headerTitle"),
         headerSub: document.getElementById("headerSub"),
@@ -2020,7 +2588,7 @@
         } catch (e) {}
 
         const dict = tr();
-        const ilimLink = safeNavUrl(cfg.ILIM_JOLU_URL) || { href: "https://ilimjolu.kg", isExternal: true };
+        const ilimLink = safeNavUrl(cfg.ILIM_JOLU_URL) || { href: "https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/", isExternal: true };
         const tgLink = safeNavUrl(cfg.TELEGRAM_CHANNEL_URL) || { href: "https://t.me/bilimtekchesi", isExternal: true };
 
         const titleText = state.lang === "ky" ? (cfg.SITE_TITLE || dict.siteTitle) : dict.siteTitle;
@@ -2029,13 +2597,30 @@
         const tgLabel = state.lang === "ky" ? (cfg.TELEGRAM_CHANNEL_LABEL || dict.tgLabel) : dict.tgLabel;
 
         document.title = `${titleText} — ${subText}`;
+        if (el.brandLink) el.brandLink.setAttribute("aria-label", titleText);
         el.headerTitle.textContent = titleText;
         el.headerSub.textContent = subText;
 
         el.heroKicker.textContent = dict.heroKicker;
         el.heroTitle.textContent = titleText;
         el.heroDesc.textContent = dict.heroDesc;
-        el.heroAuthor.innerHTML = `<span>✍️ ${escapeHtml(dict.authorLine1)}</span><span>${escapeHtml(dict.authorLine2)}</span>`;
+        el.heroAuthor.innerHTML = `<span>👨🏻‍🏫 ${escapeHtml(dict.authorLine1)}</span><span>${escapeHtml(dict.authorLine2)}</span>`;
+
+        if (el.guideOpenBtn) el.guideOpenBtn.setAttribute("title", dict.guideBtnTitle);
+        if (el.guideBtnLabel) el.guideBtnLabel.textContent = dict.guideBtn;
+        if (el.guideModalTitle) el.guideModalTitle.textContent = dict.guideModalTitle;
+        if (el.guideModalSub) el.guideModalSub.textContent = dict.guideModalSub;
+        if (el.guideCloseBtn) el.guideCloseBtn.textContent = dict.guideClose;
+        if (el.guideS1Title) el.guideS1Title.textContent = dict.guideS1Title;
+        if (el.guideS1Desc) el.guideS1Desc.textContent = dict.guideS1Desc;
+        if (el.guideS2Title) el.guideS2Title.textContent = dict.guideS2Title;
+        if (el.guideS2Desc) el.guideS2Desc.textContent = dict.guideS2Desc;
+        if (el.guideS3Title) el.guideS3Title.textContent = dict.guideS3Title;
+        if (el.guideS3Desc) el.guideS3Desc.textContent = dict.guideS3Desc;
+        if (el.guideS4Title) el.guideS4Title.textContent = dict.guideS4Title;
+        if (el.guideS4Desc) el.guideS4Desc.textContent = dict.guideS4Desc;
+        if (el.guideTipText) el.guideTipText.textContent = dict.guideTipText;
+        if (el.guideOkBtn) el.guideOkBtn.textContent = dict.guideOkBtn;
 
         applyLink(el.navIlimBtn, ilimLink);
         el.navIlimBtn.setAttribute("title", ilimLabel);
@@ -2065,8 +2650,9 @@
         el.toggleDemoBtn.textContent = dict.recheckBtn;
         el.retryBtn.textContent = dict.retryBtn;
         el.loadDemoOnErrorBtn.textContent = dict.demoBtn;
-        if (state.lastErrorReason && el.errorBanner.classList.contains("visible")) {
-          el.errorBannerText.textContent = dict.errorApi(state.lastErrorReason);
+        if ((state.lastErrorKey || state.lastErrorReason) && el.errorBanner.classList.contains("visible")) {
+          const reasonText = state.lastErrorKey ? dict[state.lastErrorKey] : state.lastErrorReason;
+          el.errorBannerText.textContent = dict.errorApi(reasonText);
           el.resultsMeta.textContent = dict.loadFailed;
         }
 
@@ -2319,7 +2905,7 @@
         if (/презент|слайд|slide/.test(lt)) return "Презентация";
         if (/видео|ролик|мульт|video/.test(lt)) return "Видеолор";
         if (/план|конспект|ктп/.test(lt)) return "Сабак_пландары";
-        if (/көргөзмө|сүрөт|плакат|схема|карточка/.test(lt)) return "Көргөзмө_куралдар";
+        if (/көргөзмө|шпаргалка|сүрөт|плакат|схема|карточка/.test(lt)) return "Көргөзмө_куралдар";
         if (/оюн|тест|викторина|квиз|quiz|game/.test(lt)) return "Оюндар_жана_тесттер";
         return rawType;
       }
@@ -2356,6 +2942,7 @@
         state.usingDemo = Boolean(isDemo);
         state.updatedAt = updatedAt || null;
         state.lastErrorReason = null;
+        state.lastErrorKey = null;
 
         let normalized = rawItems.map((row, idx) => normalizeItem(row, idx));
         if (cfg.ONLY_PUBLISHED) {
@@ -2643,9 +3230,9 @@
         } catch (err) {
           console.error("API fetch error:", err);
           const isTimeout = err && err.name === "AbortError";
-          const reason = isTimeout ? tr().timeoutReason : (err.message || tr().networkReason);
-          state.lastErrorReason = reason;
-          el.errorBannerText.textContent = tr().errorApi(reason);
+          state.lastErrorKey = isTimeout ? "timeoutReason" : (!err || !err.message ? "networkReason" : null);
+          state.lastErrorReason = state.lastErrorKey ? tr()[state.lastErrorKey] : err.message;
+          el.errorBannerText.textContent = tr().errorApi(state.lastErrorReason);
           el.errorBanner.classList.add("visible");
           el.cardsGrid.innerHTML = "";
           el.resultsMeta.textContent = tr().loadFailed;
@@ -2657,6 +3244,33 @@
       function bindEvents() {
         el.themeToggleBtn.addEventListener("click", () => {
           applyTheme(state.theme === "dark" ? "light" : "dark");
+        });
+
+        function openGuideModal() {
+          if (!el.guideModal) return;
+          el.guideModal.classList.add("open");
+          document.body.style.overflow = "hidden";
+          if (el.guideCloseBtn) el.guideCloseBtn.focus();
+        }
+
+        function closeGuideModal() {
+          if (!el.guideModal) return;
+          el.guideModal.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+
+        if (el.guideOpenBtn) el.guideOpenBtn.addEventListener("click", openGuideModal);
+        if (el.guideCloseBtn) el.guideCloseBtn.addEventListener("click", closeGuideModal);
+        if (el.guideOkBtn) el.guideOkBtn.addEventListener("click", closeGuideModal);
+        if (el.guideModal) {
+          el.guideModal.addEventListener("click", (e) => {
+            if (e.target === el.guideModal) closeGuideModal();
+          });
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && el.guideModal && el.guideModal.classList.contains("open")) {
+            closeGuideModal();
+          }
         });
 
         el.langButtons.forEach(btn => {
