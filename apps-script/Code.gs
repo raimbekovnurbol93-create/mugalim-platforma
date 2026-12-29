@@ -73,25 +73,25 @@ function sortTelegramFiles() {
       }
     }
 
-    // 2. Түрүн аныктоо (презентация/көргөзмө/шпаргалка ачкыч сөздөрү .html текшерүүсүнөн мурун каралат)
+    // 2. Түрүн аныктоо (PDF жана HTML файлдар ачкыч сөздөр боюнча так категорияларга бөлүнөт)
     let matchedType = null;
-    if (/(?:^|[^а-яёөүңa-z0-9])(?:кейс(?:тер|ти|те|и)?|case)(?=$|[^а-яёөүңa-z0-9])/i.test(lowerName)) {
+    if (/видео|ролик|мультик|video/.test(lowerName) || ['mp4', 'mov', 'avi', 'mkv', 'webm'].includes(ext)) {
+      matchedType = 'Видеолор';
+    } else if (/презентация|слайд|slide/.test(lowerName) || ['pptx', 'ppt', 'key'].includes(ext)) {
+      matchedType = 'Презентация';
+    } else if (/(?:^|[^а-яёөүңa-z0-9])(?:кейс(?:тер|ти|те|и)?|case)(?=$|[^а-яёөүңa-z0-9])/i.test(lowerName)) {
       matchedType = 'Кейс';
     } else if (/(?:^|[^а-яёөүңa-z0-9])(?:бланк(?:ы|тар|тары|а)?|шаблон(?:дор|дору|у)?|форма(?:сы|лар|лары)?)(?=$|[^а-яёөүңa-z0-9])/i.test(lowerName)) {
       matchedType = 'Бланк';
-    } else if (/презентация|слайд|slide/.test(lowerName)) {
-      matchedType = 'Презентация';
-    } else if (/көргөзмө|шпаргалка|сүрөт|плакат|схема|карточка/.test(lowerName)) {
+    } else if (/план|конспект|ктп|программа/.test(lowerName)) {
+      matchedType = 'Сабак_пландары';
+    } else if (/көргөзмө|шпаргалка|сүрөт|плакат|схема|карточка|инфографика/.test(lowerName)) {
       matchedType = 'Көргөзмө_куралдар';
     } else if (/тест|оюн|викторина|квиз|quiz|game/.test(lowerName) || ['html', 'json'].includes(ext)) {
       matchedType = 'Оюндар_жана_тесттер';
-    } else if (['pptx', 'ppt', 'key'].includes(ext)) {
-      matchedType = 'Презентация';
-    } else if (/видео|ролик|мультик|video/.test(lowerName) || ['mp4', 'mov', 'avi', 'mkv', 'webm'].includes(ext)) {
-      matchedType = 'Видеолор';
     } else if (['jpg', 'jpeg', 'png', 'webp', 'svg'].includes(ext)) {
       matchedType = 'Көргөзмө_куралдар';
-    } else if (/план|конспект|ктп|программа/.test(lowerName) || ['docx', 'doc', 'pdf', 'txt'].includes(ext)) {
+    } else if (['docx', 'doc', 'pdf', 'txt', 'md'].includes(ext)) {
       matchedType = 'Сабак_пландары';
     }
 
@@ -198,7 +198,7 @@ function doGet(e) {
       if (key) obj[key] = row[colIndex];
     });
 
-    // Word (.docx/.doc) жана Google Doc файлдары үчүн previewUrl (PDF) жана downloadUrl (Word) кошуу
+    // Word (.docx/.doc), PDF (.pdf) жана Google Doc файлдары үчүн previewUrl жана downloadUrl кошуу
     const fileName = String(obj["Файлдын аталышы"] || row[1] || "").trim();
     const fileUrl = String(obj["Шилтеме"] || row[4] || "").trim();
     const docMatch = fileUrl.match(/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/i);
@@ -207,6 +207,12 @@ function doGet(e) {
       const docId = docMatch[1];
       obj.previewUrl = "https://docs.google.com/document/d/" + docId + "/export?format=pdf";
       obj.downloadUrl = "https://docs.google.com/document/d/" + docId + "/export?format=docx";
+    } else if (/\.pdf$/i.test(fileName)) {
+      const fileId = extractDriveFileId_(fileUrl);
+      if (fileId) {
+        obj.previewUrl = "https://drive.google.com/file/d/" + fileId + "/preview";
+        obj.downloadUrl = "https://drive.google.com/uc?export=download&id=" + fileId;
+      }
     } else if (/\.docx?$/i.test(fileName)) {
       const fileId = extractDriveFileId_(fileUrl);
       if (fileId) {

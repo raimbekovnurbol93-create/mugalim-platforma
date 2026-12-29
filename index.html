@@ -995,6 +995,9 @@
     [data-theme="dark"] .type-other { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
 
     .ext-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
@@ -1003,6 +1006,31 @@
       border-radius: 7px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      border: 1px solid transparent;
+    }
+
+    .ext-pill.ext-pdf {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: rgba(200, 30, 58, 0.24);
+    }
+
+    [data-theme="dark"] .ext-pill.ext-pdf {
+      background: rgba(224, 79, 103, 0.2);
+      color: #fda4af;
+      border-color: rgba(240, 101, 123, 0.35);
+    }
+
+    .ext-pill.ext-video {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: rgba(14, 165, 233, 0.25);
+    }
+
+    [data-theme="dark"] .ext-pill.ext-video {
+      background: rgba(14, 165, 233, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
     }
 
     .card-title {
@@ -2155,6 +2183,7 @@
           emptyDesc: "Издөө сөзүн өзгөртүп же фильтрлерди тазалап көрүңүз.",
           openBtn: "Ачуу / Жүктөп алуу ↗",
           previewPdfBtn: "👁️ Көрүү (PDF)",
+          downloadPdfBtn: "⬇️ Жүктөп алуу (PDF)",
           downloadWordBtn: "⬇️ Жүктөп алуу (Word)",
           noLink: "Шилтеме жок",
           untitled: "Аталышы жок материал",
@@ -2236,6 +2265,7 @@
           emptyDesc: "Попробуйте изменить запрос или сбросить фильтры.",
           openBtn: "Открыть / Скачать ↗",
           previewPdfBtn: "👁️ Смотреть (PDF)",
+          downloadPdfBtn: "⬇️ Скачать (PDF)",
           downloadWordBtn: "⬇️ Скачать (Word)",
           noLink: "Нет ссылки",
           untitled: "Материал без названия",
@@ -2317,6 +2347,7 @@
           emptyDesc: "Try changing your search query or resetting the filters.",
           openBtn: "Open / Download ↗",
           previewPdfBtn: "👁️ View (PDF)",
+          downloadPdfBtn: "⬇️ Download (PDF)",
           downloadWordBtn: "⬇️ Download (Word)",
           noLink: "No link",
           untitled: "Untitled material",
@@ -2364,7 +2395,7 @@
       const DEMO_ITEMS = [
         {
           "Күнү": "20.12.2026 10:15",
-          "Файлдын аталышы": "Тарых_6-класс_Орто_кылымдар_презентация.pptx",
+          "Файлдын аталышы": "Тарых_6-класс_Орто_кылымдар_презентация.pdf",
           "Предмет": "Тарых / АЖК",
           "Түрү": "Презентация",
           "Шилтеме": "https://drive.google.com/",
@@ -2373,7 +2404,7 @@
         },
         {
           "Күнү": "19.12.2026 16:40",
-          "Файлдын аталышы": "Кыргыз_тили_5-класс_зат_атооч_сабак_планы.docx",
+          "Файлдын аталышы": "Кыргыз_тили_5-класс_зат_атооч_сабак_планы_жана_шпаргалка.pdf",
           "Предмет": "Кыргыз тили жана адабияты",
           "Түрү": "Сабак_пландары",
           "Шилтеме": "https://drive.google.com/",
@@ -2391,7 +2422,7 @@
         },
         {
           "Күнү": "17.12.2026 14:05",
-          "Файлдын аталышы": "Математика_8-класс_квадраттык_теңдемелер_тест.html",
+          "Файлдын аталышы": "Математика_8-класс_квадраттык_теңдемелер_тест.pdf",
           "Предмет": "Математика / Геометрия",
           "Түрү": "Оюндар_жана_тесттер",
           "Шилтеме": "https://drive.google.com/",
@@ -2400,7 +2431,7 @@
         },
         {
           "Күнү": "16.12.2026 12:30",
-          "Файлдын аталышы": "География_6-класс_материктер_карта_схема.png",
+          "Файлдын аталышы": "География_6-класс_материктер_көргөзмө_курал.pdf",
           "Предмет": "География",
           "Түрү": "Көргөзмө_куралдар",
           "Шилтеме": "https://drive.google.com/",
@@ -2409,7 +2440,7 @@
         },
         {
           "Күнү": "15.12.2026 08:50",
-          "Файлдын аталышы": "АЖК_9-класс_Укук_жана_милдет_кейс.pdf",
+          "Файлдын аталышы": "АЖК_9-класс_Укук_жана_милдет_кейс_карточкалары.pdf",
           "Предмет": "Тарых / АЖК",
           "Түрү": "Кейс",
           "Шилтеме": "https://drive.google.com/",
@@ -2418,7 +2449,7 @@
         },
         {
           "Күнү": "14.12.2026 18:10",
-          "Файлдын аталышы": "Мугалимдер_үчүн_отчет_бланк.docx",
+          "Файлдын аталышы": "Мугалимдер_үчүн_отчет_бланк.pdf",
           "Предмет": "Аныкталган жок",
           "Түрү": "Бланк",
           "Шилтеме": "https://drive.google.com/",
@@ -2823,7 +2854,7 @@
             const docId = gdocMatch[1];
             if (!previewUrl) previewUrl = `https://docs.google.com/document/d/${docId}/export?format=pdf`;
             if (!downloadUrl) downloadUrl = `https://docs.google.com/document/d/${docId}/export?format=docx`;
-          } else if (ext === "DOCX" || ext === "DOC") {
+          } else if (ext === "PDF" || ext === "DOCX" || ext === "DOC") {
             const driveMatch = safeLink.match(/\/file\/d\/([a-zA-Z0-9_-]+)/i) || safeLink.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
             if (driveMatch) {
               const fileId = driveMatch[1];
@@ -2891,21 +2922,43 @@
       }
 
       function normalizeTypeKey(rawType, rawTitle, rawHashtags) {
+        const titleLower = String(rawTitle || "").toLowerCase();
         const combined = [rawType, rawTitle, rawHashtags]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
+        const extMatch = titleLower.match(/\.([a-z0-9]{2,5})$/);
+        const ext = extMatch ? extMatch[1] : "";
 
+        // 1. Видео жана презентация кеңейтмелери / ачкыч сөздөрү (.pdf файлдарды да туура тааныйт)
+        if (/видео|ролик|мультик|video/.test(titleLower) || ["mp4", "mov", "avi", "mkv", "webm"].includes(ext)) return "Видеолор";
+        if (/презентация|слайд|slide/.test(titleLower) || ["pptx", "ppt", "key"].includes(ext)) return "Презентация";
+
+        // 2. Кейс жана Бланк ачкыч сөздөрү (аталышында/хэштегде болсо приоритеттүү)
         if (/(?:^|[^а-яёөүңa-z0-9])(?:кейс(?:тер|ти|те|и)?|case)(?=$|[^а-яёөүңa-z0-9])/i.test(combined)) return "Кейс";
         if (/(?:^|[^а-яёөүңa-z0-9])(?:бланк(?:ы|тар|тары|а)?|шаблон(?:дор|дору|у)?|форма(?:сы|лар|лары)?)(?=$|[^а-яёөүңa-z0-9])/i.test(combined)) return "Бланк";
 
-        if (!rawType) return "Аныкталган жок";
+        // 3. Таблицада так категория берилсе (жана generic .pdf fallback болбосо) ошону сактоо
+        if (rawType && TYPE_META[rawType] && rawType !== "Аныкталган жок" && rawType !== "Сабак_пландары") {
+          return rawType;
+        }
+
+        // 4. Аталыш боюнча тактоо (айрыкча .pdf пакет файлдары үчүн: план+шпаргалка, көргөзмө курал, шпаргалка, тест)
+        if (/план|конспект|ктп|программа/.test(titleLower)) return "Сабак_пландары";
+        if (/көргөзмө|шпаргалка|сүрөт|плакат|схема|карточка|инфографика/.test(titleLower)) return "Көргөзмө_куралдар";
+        if (/тест|оюн|викторина|квиз|quiz|game/.test(titleLower) || ["html", "json"].includes(ext)) return "Оюндар_жана_тесттер";
+
+        if (!rawType) {
+          if (["jpg", "jpeg", "png", "webp", "svg"].includes(ext)) return "Көргөзмө_куралдар";
+          if (["pdf", "docx", "doc", "txt", "md"].includes(ext)) return "Сабак_пландары";
+          return "Аныкталган жок";
+        }
         if (TYPE_META[rawType]) return rawType;
         const lt = rawType.toLowerCase();
         if (/презент|слайд|slide/.test(lt)) return "Презентация";
         if (/видео|ролик|мульт|video/.test(lt)) return "Видеолор";
-        if (/план|конспект|ктп/.test(lt)) return "Сабак_пландары";
-        if (/көргөзмө|шпаргалка|сүрөт|плакат|схема|карточка/.test(lt)) return "Көргөзмө_куралдар";
+        if (/план|конспект|ктп|программа/.test(lt)) return "Сабак_пландары";
+        if (/көргөзмө|шпаргалка|сүрөт|плакат|схема|карточка|инфографика/.test(lt)) return "Көргөзмө_куралдар";
         if (/оюн|тест|викторина|квиз|quiz|game/.test(lt)) return "Оюндар_жана_тесттер";
         return rawType;
       }
@@ -3091,16 +3144,23 @@
           const gradeBadge = item.grade
             ? `<span class="meta-pill grade">🎓 ${escapeHtml(item.grade)}</span>`
             : "";
+          const extClass = item.ext === "PDF"
+            ? " ext-pdf"
+            : (["MP4", "MOV", "AVI", "MKV", "WEBM"].includes(item.ext) ? " ext-video" : "");
+          const extIcon = item.ext === "PDF"
+            ? "📕 "
+            : (["MP4", "MOV", "AVI", "MKV", "WEBM"].includes(item.ext) ? "🎬 " : "");
           const extBadge = item.ext
-            ? `<span class="ext-pill">${escapeHtml(item.ext)}</span>`
+            ? `<span class="ext-pill${extClass}">${extIcon}${escapeHtml(item.ext)}</span>`
             : "";
           const tagsHtml = item.tags.slice(0, 5).map(tag =>
             `<button type="button" class="tag-chip" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`
           ).join("");
+          const downloadLabel = item.ext === "PDF" ? dict.downloadPdfBtn : dict.downloadWordBtn;
           const btnHtml = (item.previewUrl && item.downloadUrl)
             ? `<div class="card-actions-row">
                 <a class="btn card-open-btn" href="${escapeHtml(item.previewUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.previewPdfBtn)}</a>
-                <a class="btn card-download-btn" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.downloadWordBtn)}</a>
+                <a class="btn card-download-btn" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(downloadLabel)}</a>
               </div>`
             : (item.url
                 ? `<a class="btn card-open-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.openBtn)}</a>`
