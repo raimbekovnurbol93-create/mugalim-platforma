@@ -1609,6 +1609,115 @@
       animation: btGuideFly 2.4s ease-in-out infinite;
     }
 
+    .guide-video-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-video-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .guide-video-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .guide-video-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .guide-video-open:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .guide-video-open.hidden {
+      display: none;
+    }
+
+    .guide-video-frame {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-video-frame iframe,
+    .guide-video-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .guide-video-empty {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px dashed var(--primary);
+      color: var(--text);
+    }
+
+    .guide-video-empty-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .guide-video-empty-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .guide-video-empty-title {
+      margin: 0 0 2px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .guide-video-empty-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
     .guide-tip-bar {
       margin-top: 16px;
       padding: 11px 14px;
@@ -2115,6 +2224,14 @@
           </article>
         </div>
 
+        <section class="guide-video-box" id="guideVideoBox" aria-labelledby="guideVideoTitle">
+          <div class="guide-video-head">
+            <h3 id="guideVideoTitle">🎬 Видео нускама</h3>
+            <a id="guideVideoOpenLink" class="guide-video-open hidden" href="#" target="_blank" rel="noopener noreferrer">↗ Видеону жаңы терезеде ачуу</a>
+          </div>
+          <div id="guideVideoStage"></div>
+        </section>
+
         <div class="guide-tip-bar">
           <span id="guideTipText">💡 Кеңеш: Карточкадагы каалаган #хэштегти бассаңыз, ошол темага тиешелүү бардык материалдар дароо чыпкаланат.</span>
           <button type="button" id="guideOkBtn" class="btn btn-sm btn-primary">✅ Түшүндүм</button>
@@ -2136,6 +2253,7 @@
         ILIM_JOLU_LABEL: "Илим жолу",
         TELEGRAM_CHANNEL_URL: "https://t.me/bilimtekchesi",
         TELEGRAM_CHANNEL_LABEL: "Telegram топ",
+        GUIDE_VIDEO_URL: "",
         ITEMS_PER_PAGE: 12,
         ONLY_PUBLISHED: false
       };
@@ -2214,6 +2332,11 @@
           guideS4Desc: "Жогорку же башкы беттеги баскычтар аркылуу интерактивдүү оюндарга жана мугалимдер тобуна өтүңүз.",
           guideTipText: "💡 Кеңеш: Карточкадагы каалаган #хэштегти бассаңыз, ошол темага тиешелүү бардык материалдар дароо чыпкаланат.",
           guideOkBtn: "✅ Түшүндүм",
+          guideVideoTitle: "🎬 Видео нускама",
+          guideVideoOpen: "↗ Видеону жаңы терезеде ачуу",
+          guideVideoSoon: "Видео нускама жакында кошулат",
+          guideVideoSoonSub: "Азырынча жогорудагы 4 кадамдуу 2D схеманы колдоно берсеңиз болот.",
+          guideVideoOffline: "Оффлайн режимде видео ойнотулбайт — жогорудагы 2D схема интернетсиз толук иштей берет.",
           categories: {
             "": "Баары",
             "Сабак_пландары": "Сабак планы",
@@ -2296,6 +2419,11 @@
           guideS4Desc: "Через верхние кнопки переходите к интерактивным играм и в Telegram-канал учителей.",
           guideTipText: "💡 Совет: нажмите на любой #хэштег в карточке — каталог сразу отфильтрует похожие материалы.",
           guideOkBtn: "✅ Понятно",
+          guideVideoTitle: "🎬 Видеоинструкция",
+          guideVideoOpen: "↗ Открыть видео в новой вкладке",
+          guideVideoSoon: "Видеоинструкция скоро будет добавлена",
+          guideVideoSoonSub: "Пока вы можете пользоваться 4-шаговой 2D-схемой выше.",
+          guideVideoOffline: "В офлайн-режиме видео недоступно — 2D-схема выше полностью работает без интернета.",
           categories: {
             "": "Все",
             "Сабак_пландары": "План урока",
@@ -2378,6 +2506,11 @@
           guideS4Desc: "Use the quick links to launch interactive games or join the teachers' Telegram channel.",
           guideTipText: "💡 Tip: Click any #hashtag on a card to instantly filter all related teaching resources.",
           guideOkBtn: "✅ Got it",
+          guideVideoTitle: "🎬 Video Guide",
+          guideVideoOpen: "↗ Open video in new tab",
+          guideVideoSoon: "Video guide coming soon",
+          guideVideoSoonSub: "In the meantime, feel free to follow the 4-step 2D diagram above.",
+          guideVideoOffline: "Video playback is unavailable offline — the 2D visual guide above works fully offline.",
           categories: {
             "": "All",
             "Сабак_пландары": "Lesson Plan",
@@ -2526,6 +2659,9 @@
         guideS4Title: document.getElementById("guideS4Title"),
         guideS4Desc: document.getElementById("guideS4Desc"),
         guideTipText: document.getElementById("guideTipText"),
+        guideVideoTitle: document.getElementById("guideVideoTitle"),
+        guideVideoOpenLink: document.getElementById("guideVideoOpenLink"),
+        guideVideoStage: document.getElementById("guideVideoStage"),
         langButtons: Array.from(document.querySelectorAll(".lang-btn")),
         headerTitle: document.getElementById("headerTitle"),
         headerSub: document.getElementById("headerSub"),
@@ -2652,6 +2788,9 @@
         if (el.guideS4Desc) el.guideS4Desc.textContent = dict.guideS4Desc;
         if (el.guideTipText) el.guideTipText.textContent = dict.guideTipText;
         if (el.guideOkBtn) el.guideOkBtn.textContent = dict.guideOkBtn;
+        if (el.guideVideoTitle) el.guideVideoTitle.textContent = dict.guideVideoTitle;
+        if (el.guideVideoOpenLink) el.guideVideoOpenLink.textContent = dict.guideVideoOpen;
+        syncGuideVideo();
 
         applyLink(el.navIlimBtn, ilimLink);
         el.navIlimBtn.setAttribute("title", ilimLabel);
@@ -3301,6 +3440,67 @@
         }
       }
 
+      function parseGuideVideo(raw) {
+        const url = String(raw || "").trim();
+        if (!url || !/^https?:\/\//i.test(url)) return null;
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([A-Za-z0-9_-]{6,20})/i);
+        if (ytMatch && ytMatch[1]) {
+          return { kind: "iframe", embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(ytMatch[1])}?rel=0`, openUrl: url };
+        }
+        const gdMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([A-Za-z0-9_-]{10,})/i);
+        if (gdMatch && gdMatch[1]) {
+          return { kind: "iframe", embedUrl: `https://drive.google.com/file/d/${encodeURIComponent(gdMatch[1])}/preview`, openUrl: `https://drive.google.com/file/d/${encodeURIComponent(gdMatch[1])}/view` };
+        }
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+          return { kind: "video", embedUrl: url, openUrl: url };
+        }
+        return { kind: "iframe", embedUrl: url, openUrl: url };
+      }
+
+      function syncGuideVideo(mountPlayer) {
+        if (!el.guideVideoStage) return;
+        const dict = tr();
+        const isOpen = Boolean(el.guideModal && el.guideModal.classList.contains("open"));
+        const shouldMount = mountPlayer !== undefined ? mountPlayer : isOpen;
+        const info = parseGuideVideo(cfg.GUIDE_VIDEO_URL);
+        const placeholder = (titleText, subText) => `
+          <div class="guide-video-empty">
+            <div class="guide-video-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" fill="none">
+                <rect x="4" y="10" width="48" height="36" rx="10" fill="rgba(13,92,120,0.14)" stroke="#0d5c78" stroke-width="2.2"/>
+                <circle cx="28" cy="28" r="11" fill="#0d9488" opacity="0.22" stroke="#0d9488" stroke-width="1.8"/>
+                <polygon points="24.5,22.5 34.5,28 24.5,33.5" fill="#c81e3a"/>
+              </svg>
+            </div>
+            <div>
+              <p class="guide-video-empty-title">${escapeHtml(titleText)}</p>
+              <p class="guide-video-empty-sub">${escapeHtml(subText)}</p>
+            </div>
+          </div>`;
+        if (!info) {
+          if (el.guideVideoOpenLink) el.guideVideoOpenLink.classList.add("hidden");
+          el.guideVideoStage.innerHTML = placeholder(dict.guideVideoSoon, dict.guideVideoSoonSub);
+          return;
+        }
+        if (el.guideVideoOpenLink) {
+          el.guideVideoOpenLink.href = info.openUrl;
+          el.guideVideoOpenLink.classList.remove("hidden");
+        }
+        if (!shouldMount) {
+          el.guideVideoStage.innerHTML = "";
+          return;
+        }
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          el.guideVideoStage.innerHTML = placeholder(dict.guideVideoOffline, dict.guideVideoSoonSub);
+          return;
+        }
+        if (info.kind === "video") {
+          el.guideVideoStage.innerHTML = `<div class="guide-video-frame"><video controls playsinline preload="metadata" src="${escapeHtml(info.embedUrl)}"></video></div>`;
+        } else {
+          el.guideVideoStage.innerHTML = `<div class="guide-video-frame"><iframe src="${escapeHtml(info.embedUrl)}" title="${escapeHtml(dict.guideVideoTitle)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+        }
+      }
+
       function bindEvents() {
         el.themeToggleBtn.addEventListener("click", () => {
           applyTheme(state.theme === "dark" ? "light" : "dark");
@@ -3310,6 +3510,7 @@
           if (!el.guideModal) return;
           el.guideModal.classList.add("open");
           document.body.style.overflow = "hidden";
+          syncGuideVideo(true);
           if (el.guideCloseBtn) el.guideCloseBtn.focus();
         }
 
@@ -3317,7 +3518,15 @@
           if (!el.guideModal) return;
           el.guideModal.classList.remove("open");
           document.body.style.overflow = "";
+          syncGuideVideo(false);
         }
+
+        window.addEventListener("online", () => {
+          if (el.guideModal && el.guideModal.classList.contains("open")) syncGuideVideo(true);
+        });
+        window.addEventListener("offline", () => {
+          if (el.guideModal && el.guideModal.classList.contains("open")) syncGuideVideo(true);
+        });
 
         if (el.guideOpenBtn) el.guideOpenBtn.addEventListener("click", openGuideModal);
         if (el.guideCloseBtn) el.guideCloseBtn.addEventListener("click", closeGuideModal);

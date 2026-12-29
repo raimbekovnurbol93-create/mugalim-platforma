@@ -18,6 +18,10 @@ window.APP_CONFIG = {
   TELEGRAM_CHANNEL_URL: "https://t.me/bilimtekchesi",
   TELEGRAM_CHANNEL_LABEL: "Telegram топ",
 
+  // 🎬 «❓ Нускама» модалынын ичиндеги видео шилтемеси (YouTube «Доступ по ссылке» же Google Drive /preview).
+  // Бул видео каталогко жана Telegram'га кошулбайт; бош калса «жакында кошулат» эскертүүсү чыгат.
+  GUIDE_VIDEO_URL: "",
+
   // Бир баракта көрсөтүлүүчү материалдардын саны
   ITEMS_PER_PAGE: 12,
 
