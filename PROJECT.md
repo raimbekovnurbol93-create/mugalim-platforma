@@ -21,7 +21,9 @@ mugalim-platforma/
 - `publishOldFilesToTelegram(maxPerRun)` — таблицада мурун түшкөн, бирок статусу `Жарыяланды` эмес саптарды (демейки боюнча 15 файлдан) `LockService` коргоосу менен `@bilimtekchesi` топиктерине жөнөтүп, статусун жаңыртат.
 - `sendToTelegramTopic_(item)` — категорияга ылайык `message_thread_id` топигин (`Презентация: 2`, `Сабак_пландары: 4`, `Видеолор: 6`, `Көргөзмө_куралдар: 11`, `Кейс: 14`, `Оюндар_жана_тесттер: 17`, `Аныкталган жок: 20`, `Бланк: 23`) аныктап, 45 МБ чейинки файлдарды тиркеп (`sendDocument` / `sendVideo`), андан чоң файлдарды Google Drive шилтемеси менен (`sendMessage`) жөнөтөт.
 - `testTelegramConnection()` — боттун токени жана байланышы туура экенин `getMe` аркылуу текшерет.
-- `doGet()` — таблицанын 1-барагындагы маалыматтарды JSON түрүндө кайтарат (`CacheService` аркылуу 5 мүнөт / 300 сек кэштелет):
+- `doGet()` — таблицанын 1-барагындагы маалыматтарды JSON түрүндө кайтарат (`CacheService` аркылуу 5 мүнөт / 300 сек кэштелет): эски кириллица талааларын толук сактап, `lang` (`KG` | `RU`), `subject` (файлдын атынан такталган предмет) жана `grade` (`5-класс`..`11-класс` / `Жалпы`) талааларын кошот.
+- `doPost(e)` — `@bilimtekchesi_bot` баскычтуу издөө боту (webhook): `/start` (`/start search` deep-link), `Предмет → Класс (5–11 / Жалпы) → Тили (KG | RU) → Түрү` (`RU` ичинде да `Видео (KG)` жеткиликтүү). Кэш: `CacheService` (7 мүнөт TTL).
+- `setWebhook()`, `checkWebhook()`, `setupBotCommands()` — `Script Properties`'теги `WEBAPP_URL` жана `TELEGRAM_BOT_TOKEN` аркылуу webhook жана `/start` командасын бир жолу орнотуу / текшерүү.
 
 ```json
 {
@@ -79,6 +81,11 @@ mugalim-platforma/
 
 ## Прогресс журналы
 
+- **2026-12-30 — KG/RU колдоосу, Telegram издөө боту (`doPost`) жана коопсуздук жаңыртуусу:**
+  - `apps-script/Code.gs`: `TELEGRAM_BOT_TOKEN_FALLBACK` толук алынып салынды (токен жалаң `Script Properties`'тен окулат), `sortTelegramFiles()` ичине `_RU` аныктоо (видеолор дайыма `KG`), стандарттуу хэштегтер (`#7класс #тарых #презентация #RU`) жана эки кэшти тең тазалоо кошулду.
+  - `doGet()`: эски талаалар сакталып, `lang`, `subject` (файл аты боюнча такталган), `grade` кошулду.
+  - `doPost(e)`: `@bilimtekchesi_bot` баскычтуу издөө боту, `setWebhook()`, `checkWebhook()`, `setupBotCommands()` кошулду.
+  - `config.js` + `index.html`: `botUsername: 'bilimtekchesi_bot'`, `KG | RU` которгуч (интерфейс + документ тил фильтри; `EN` баскычы жашырылды, `I18N.en` сакталды), RU режиминде `Видео (KG)` жана RU документ жок болсо эскертүү, Telegram бот баскычы кошулду.
 - **2026-12-29 — `Code.gs` файлына Telegram (`@bilimtekchesi`) топиктерине жөнөтүү жана `LockService` кошулду:**
   - `sortTelegramFiles()` жана `publishOldFilesToTelegram()` функциялары `LockService.getScriptLock()` менен корголду (катарлаш иштеп дубликат жасап жиберүүнүн алдын алат).
   - `@bilimtekchesi` группасынын бардык 8 топиги (`2, 4, 6, 11, 14, 17, 20, 23`) `TELEGRAM_TOPIC_IDS` картасына туташтырылды; `sendToTelegramTopic_()` PDF/документтерди `sendDocument`, `.mp4` видеолорду `sendVideo` (`supports_streaming: true`), ал эми 45 МБдан чоң файлдарды Google Drive шилтемеси менен `sendMessage` аркылуу жөнөтөт.
@@ -101,8 +108,10 @@ mugalim-platforma/
 
 Билим берүү материалдарын автоматтык түрдө сорттоочу система бар: булуттагы Google Apps Script (`mugalim-platforma/apps-script/Code.gs`) файлдарды алардын аты боюнча предметтерге, материалдын түрүнө бөлүп, хэштег коюп `Telegram_База_Каталогу` таблицасына жазат.
 
-- **Черновик папкасы (`Code.gs` тийбейт):** `C:\Transfer\Google_synch_papka\00_ЧЕРНОВИК`
+- **Черновик папкасы (`Code.gs` тийбейт):** `C:\Transfer\Google_synch_papka\00_ЧЕРНОВИК` *(Acer негизги; ASUS VivoBook ноутбугунда `D:\` диски локалдык резерв катары калат)*
 - **Максаттуу кирүүчү папка (`Code.gs` сорттойт):** `C:\Transfer\Google_synch_papka\00_ЖАНЫ_ФАЙЛДАР`
+- **Локалдык `Code.gs` жолу:** `G:\Мой диск\ИИ Antigravity\mugalim-platforma\apps-script\Code.gs`
+- **Тил белгиси (`H` тилкеси — `Тили`):** файлдын атында `_RU` (`_ru.`, `_ru_`, `_RU`) болсо → `RU`, калганы → `KG`; видеолор (`.mp4` / `Видеолор`) ар дайым `KG` бойдон калат.
 - **Агенттин милдети:** `00_ЧЕРНОВИК` папкасындагы жаңы файлдарды изилдеп, `Code.gs` ачкыч сөздөрүнө шайкеш туура ат коюп, такталгандарын гана `00_ЖАНЫ_ФАЙЛДАР` папкасына көчүрүү (такталбагандары `00_ЧЕРНОВИК` ичинде калат).
 
 ### Эрежелер

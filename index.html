@@ -527,6 +527,94 @@
       border-color: rgba(255, 255, 255, 0.52);
     }
 
+    .hero-btn-bot {
+      grid-column: 1 / -1;
+      background: #0088cc;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 4px 14px rgba(0, 100, 160, 0.28);
+    }
+
+    .hero-btn-bot:hover {
+      background: #0072ab;
+    }
+
+    [data-theme="dark"] .hero-btn-bot {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+
+    [data-theme="dark"] .hero-btn-bot:hover {
+      background: #0369a1;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .lang-pill.lang-ru {
+      background: rgba(37, 99, 235, 0.12);
+      border-color: rgba(37, 99, 235, 0.32);
+      color: #1d4ed8;
+    }
+
+    .lang-pill.lang-kg {
+      background: rgba(13, 148, 136, 0.12);
+      border-color: rgba(13, 148, 136, 0.32);
+      color: #0f766e;
+    }
+
+    [data-theme="dark"] .lang-pill.lang-ru {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(96, 165, 250, 0.4);
+      color: #93c5fd;
+    }
+
+    [data-theme="dark"] .lang-pill.lang-kg {
+      background: rgba(20, 184, 166, 0.2);
+      border-color: rgba(45, 212, 191, 0.4);
+      color: #5eead4;
+    }
+
+    .card-badges-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .ru-notice-banner {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    [data-theme="dark"] .ru-notice-banner {
+      background: rgba(20, 184, 166, 0.12);
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+
     [data-theme="dark"] .hero-btn-tg {
       background: rgba(15, 23, 42, 0.34);
       border-color: rgba(255, 255, 255, 0.24);
@@ -1380,6 +1468,10 @@
         padding: 11px 20px;
       }
 
+      .hero-btn-bot {
+        grid-column: auto;
+      }
+
       .filters-grid {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -1863,7 +1955,7 @@
         <div class="lang-toggle" role="group" aria-label="Тилди тандоо">
           <button type="button" class="lang-btn active" data-lang="ky" aria-pressed="true">KG</button>
           <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <!-- EN баскычы убактылуу жашырылды (I18N.en коду сакталган) -->
         </div>
 
         <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Түнкү режимге өтүү" title="Түнкү / Күндүзгү режим">🌙</button>
@@ -1905,6 +1997,10 @@
               <a id="heroTgBtn" class="btn hero-btn-tg" href="https://t.me/bilimtekchesi" target="_blank" rel="noopener noreferrer">
                 <span aria-hidden="true">✈️</span>
                 <span id="heroTgLabel">Telegram топ</span>
+              </a>
+              <a id="heroBotBtn" class="btn hero-btn-bot" href="https://t.me/bilimtekchesi_bot?start=search" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">🤖</span>
+                <span id="heroBotLabel">Telegram боттан издөө</span>
               </a>
             </div>
           </div>
@@ -2106,6 +2202,7 @@
       <div class="footer-links">
         <a id="footerIlimBtn" class="btn btn-sm btn-ghost" href="https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/" target="_blank" rel="noopener noreferrer">🧭 Илим жолу</a>
         <a id="footerTgBtn" class="btn btn-sm btn-ghost" href="https://t.me/bilimtekchesi" target="_blank" rel="noopener noreferrer">✈️ Telegram топ</a>
+        <a id="footerBotBtn" class="btn btn-sm btn-ghost" href="https://t.me/bilimtekchesi_bot?start=search" target="_blank" rel="noopener noreferrer">🤖 Издөө боту</a>
       </div>
     </div>
   </footer>
@@ -2253,6 +2350,7 @@
         ILIM_JOLU_LABEL: "Илим жолу",
         TELEGRAM_CHANNEL_URL: "https://t.me/bilimtekchesi",
         TELEGRAM_CHANNEL_LABEL: "Telegram топ",
+        botUsername: "bilimtekchesi_bot",
         GUIDE_VIDEO_URL: "",
         ITEMS_PER_PAGE: 12,
         ONLY_PUBLISHED: false
@@ -2273,6 +2371,13 @@
           ilimLabel: "Илим жолу",
           tgLabel: "Telegram топ",
           tgShort: "Telegram",
+          botLabel: "Telegram боттан издөө",
+          botShort: "Издөө боту",
+          switchToKgBtn: "🇰🇬 KG режимине өтүү",
+          showVideosBtn: "🎬 Видео (KG) көрүү",
+          ruDocsEmptyTitle: "Орус тилиндеги документтер азырынча жок",
+          ruDocsEmptyDesc: "Бул бөлүмгө орус тилиндеги материалдар жакында кошулат. Кызыктырса, кыргыз тилиндеги (KG) материалдарды көрүңүз.",
+          ruOnlyVideosNotice: "Бул бөлүмгө орус тилиндеги документтер азырынча кошула элек. Төмөндө кыргыз тилиндеги видеолор («Видео (KG)») жеткиликтүү.",
           statTotal: "Жалпы материал",
           statSubjects: "Предмет",
           statTypes: "Материал түрү",
@@ -2360,6 +2465,13 @@
           ilimLabel: "Илим жолу",
           tgLabel: "Telegram группа",
           tgShort: "Telegram",
+          botLabel: "Поиск через Telegram-бот",
+          botShort: "Бот-поиск",
+          switchToKgBtn: "🇰🇬 Переключить на KG",
+          showVideosBtn: "🎬 Смотреть Видео (KG)",
+          ruDocsEmptyTitle: "Документов на русском языке пока нет",
+          ruDocsEmptyDesc: "Материалы на русском языке по выбранному фильтру скоро будут добавлены. Вы можете переключиться на кыргызский (KG).",
+          ruOnlyVideosNotice: "Документы на русском языке по этому разделу ещё добавляются. Ниже доступны видеоуроки на кыргызском языке («Видео (KG)»).",
           statTotal: "Всего материалов",
           statSubjects: "Предметов",
           statTypes: "Типов материалов",
@@ -2428,7 +2540,7 @@
             "": "Все",
             "Сабак_пландары": "План урока",
             "Презентация": "Презентация",
-            "Видеолор": "Видео",
+            "Видеолор": "Видео (KG)",
             "Көргөзмө_куралдар": "Наглядное пособие",
             "Кейс": "Кейс",
             "Бланк": "Бланк",
@@ -2623,7 +2735,7 @@
       }
 
       const state = {
-        lang: readSaved("bt_lang", "ky", ["ky", "ru", "en"]),
+        lang: readSaved("bt_lang", "ky", ["ky", "ru"]),
         theme: readSaved("bt_theme", "light", ["light", "dark"]),
         allItems: [],
         filteredItems: [],
@@ -2677,8 +2789,11 @@
         heroIlimLabel: document.getElementById("heroIlimLabel"),
         heroTgBtn: document.getElementById("heroTgBtn"),
         heroTgLabel: document.getElementById("heroTgLabel"),
+        heroBotBtn: document.getElementById("heroBotBtn"),
+        heroBotLabel: document.getElementById("heroBotLabel"),
         footerIlimBtn: document.getElementById("footerIlimBtn"),
         footerTgBtn: document.getElementById("footerTgBtn"),
+        footerBotBtn: document.getElementById("footerBotBtn"),
         footerCopy: document.getElementById("footerCopy"),
         footerAuthor: document.getElementById("footerAuthor"),
         statTotal: document.getElementById("statTotal"),
@@ -2757,6 +2872,8 @@
         const dict = tr();
         const ilimLink = safeNavUrl(cfg.ILIM_JOLU_URL) || { href: "https://raimbekovnurbol93-create.github.io/ilim-jolu-app-99sjn/", isExternal: true };
         const tgLink = safeNavUrl(cfg.TELEGRAM_CHANNEL_URL) || { href: "https://t.me/bilimtekchesi", isExternal: true };
+        const cleanBotUser = String(cfg.botUsername || "bilimtekchesi_bot").replace(/^@/, "").trim() || "bilimtekchesi_bot";
+        const botLink = { href: `https://t.me/${encodeURIComponent(cleanBotUser)}?start=search`, isExternal: true };
 
         const titleText = state.lang === "ky" ? (cfg.SITE_TITLE || dict.siteTitle) : dict.siteTitle;
         const subText = state.lang === "ky" ? (cfg.SITE_SUBTITLE || dict.siteSub) : dict.siteSub;
@@ -2808,6 +2925,11 @@
         applyLink(el.footerTgBtn, tgLink);
         el.footerTgBtn.textContent = "✈️ " + tgLabel;
 
+        applyLink(el.heroBotBtn, botLink);
+        if (el.heroBotLabel) el.heroBotLabel.textContent = dict.botLabel || "Telegram бот";
+        applyLink(el.footerBotBtn, botLink);
+        if (el.footerBotBtn) el.footerBotBtn.textContent = "🤖 " + (dict.botShort || "Бот");
+
         const year = new Date().getFullYear();
         el.footerCopy.textContent = `© ${year} ${titleText}`;
         el.footerAuthor.innerHTML = `<div>${escapeHtml(dict.authorLine1)}</div><div>${escapeHtml(dict.authorLine2)}</div>`;
@@ -2854,8 +2976,10 @@
         applyTheme(state.theme);
 
         if (rerenderData && state.allItems.length > 0) {
-          populateFilterOptions(state.allItems);
-          applyFilters(false);
+          const scoped = getLanguageScopedItems(state.allItems);
+          updateStats(scoped);
+          populateFilterOptions(scoped);
+          applyFilters(true);
         } else if (rerenderData) {
           renderCategoryTabs([]);
         }
@@ -2957,12 +3081,19 @@
         if (!title && values[1]) title = values[1];
         if (!title) title = tr().untitled;
 
-        let subject = findValueByKeys(raw, ["предмет", "сабак", "subject", "category"]);
+        let subject = (raw.subject != null && String(raw.subject).trim() !== "")
+          ? String(raw.subject).trim()
+          : findValueByKeys(raw, ["предмет", "сабак", "subject", "category"]);
         let type = findValueByKeys(raw, ["түр", "тип", "формат", "type", "kind"]);
         let url = findValueByKeys(raw, ["шилтеме", "ссылка", "link", "url", "drive"]);
         let hashtagsRaw = findValueByKeys(raw, ["хэштег", "тег", "hashtag", "tag"]);
         const status = findValueByKeys(raw, ["статус", "status", "абал"]);
-        const gradeRaw = findValueByKeys(raw, ["класс", "grade", "class"]);
+        const gradeRaw = (raw.grade != null && String(raw.grade).trim() !== "")
+          ? String(raw.grade).trim()
+          : findValueByKeys(raw, ["класс", "grade", "class"]);
+        const sheetLangRaw = (raw.lang != null && String(raw.lang).trim() !== "")
+          ? String(raw.lang).trim()
+          : findValueByKeys(raw, ["тили", "язык", "lang", "language"]);
 
         if (!url) {
           const foundUrl = values.find(v => /^https?:\/\//i.test(v));
@@ -3019,6 +3150,20 @@
 
         const typeKey = normalizeTypeKey(type, title, hashtagsRaw);
         const typeInfo = TYPE_META[typeKey] || { icon: "📄", cls: "type-other" };
+        const isVideo = typeKey === "Видеолор" || ["MP4", "MOV", "AVI", "MKV", "WEBM"].includes(ext);
+
+        let lang = "KG";
+        if (!isVideo) {
+          const explicitLang = String(sheetLangRaw || "").trim().toUpperCase();
+          if (explicitLang === "RU") {
+            lang = "RU";
+          } else if (explicitLang === "KG") {
+            lang = "KG";
+          } else if (/(?:^|[^a-zA-Zа-яёөүңА-ЯЁӨҮҢ0-9])ru(?=$|[^a-zA-Zа-яёөүңА-ЯЁӨҮҢ0-9])/i.test(title)) {
+            lang = "RU";
+          }
+        }
+
         const cleanSubject = subject && subject !== "Аныкталган жок" ? subject : "Башка предмет";
         const dateMs = parseDateMs(dateRaw);
         const displayDate = formatDisplayDate(dateRaw, dateMs);
@@ -3034,6 +3179,7 @@
           I18N.en.categories[typeKey] || "",
           type,
           grade,
+          lang,
           tags.join(" "),
           ext
         ].join(" ").toLowerCase();
@@ -3048,6 +3194,8 @@
           rawType: type,
           typeIcon: typeInfo.icon,
           typeClass: typeInfo.cls,
+          isVideo,
+          lang,
           grade,
           url: safeLink,
           previewUrl,
@@ -3130,6 +3278,20 @@
         el.paginationWrap.style.display = "none";
       }
 
+      function getActiveDocLang() {
+        return state.lang === "ru" ? "RU" : "KG";
+      }
+
+      function getLanguageScopedItems(items) {
+        const docLang = getActiveDocLang();
+        if (docLang === "RU") {
+          // RU режиминде: RU документтер + кыргызча видеолор («Видео (KG)») жеткиликтүү
+          return items.filter(item => item.lang === "RU" || item.isVideo);
+        }
+        // KG режиминде: KG документтер + KG видеолор
+        return items.filter(item => item.lang === "KG");
+      }
+
       function setCatalogData(rawItems, updatedAt, isDemo) {
         state.usingDemo = Boolean(isDemo);
         state.updatedAt = updatedAt || null;
@@ -3145,8 +3307,9 @@
         }
 
         state.allItems = normalized;
-        populateFilterOptions(normalized);
-        updateStats(normalized);
+        const scoped = getLanguageScopedItems(normalized);
+        populateFilterOptions(scoped);
+        updateStats(scoped);
         applyFilters(true);
       }
 
@@ -3179,11 +3342,24 @@
         el.typeFilter.innerHTML = `<option value="">${escapeHtml(dict.allTypes)}</option>` +
           types.map(([key, label]) => `<option value="${escapeHtml(key)}">${escapeHtml(label)}</option>`).join("");
 
-        if (subjects.includes(prevSubject)) el.subjectFilter.value = prevSubject;
-        if (grades.includes(prevGrade)) el.gradeFilter.value = prevGrade;
+        if (subjects.includes(prevSubject)) {
+          el.subjectFilter.value = prevSubject;
+        } else {
+          state.subject = "";
+          el.subjectFilter.value = "";
+        }
+        if (grades.includes(prevGrade)) {
+          el.gradeFilter.value = prevGrade;
+        } else {
+          state.grade = "";
+          el.gradeFilter.value = "";
+        }
         if (typesMap.has(prevType)) {
           el.typeFilter.value = prevType;
           state.type = prevType;
+        } else {
+          state.type = "";
+          el.typeFilter.value = "";
         }
       }
 
@@ -3217,7 +3393,8 @@
 
         const q = state.search.trim().toLowerCase();
         const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-        const baseList = state.allItems.filter(item => {
+        const scopedItems = getLanguageScopedItems(state.allItems);
+        const baseList = scopedItems.filter(item => {
           if (state.subject && item.subject !== state.subject) return false;
           if (state.grade && item.grade !== state.grade) return false;
           if (tokens.length && !tokens.every(t => item.searchText.includes(t))) return false;
@@ -3254,6 +3431,8 @@
 
       function renderCatalog() {
         const dict = tr();
+        const docLang = getActiveDocLang();
+        const scopedAll = getLanguageScopedItems(state.allItems);
         const perPage = Math.max(1, Number(cfg.ITEMS_PER_PAGE) || 12);
         const total = state.filteredItems.length;
         const totalPages = Math.max(1, Math.ceil(total / perPage));
@@ -3262,23 +3441,43 @@
         const startIdx = (state.currentPage - 1) * perPage;
         const pageItems = state.filteredItems.slice(startIdx, startIdx + perPage);
 
-        el.resultsMeta.innerHTML = dict.foundMeta(total, state.allItems.length, state.usingDemo);
+        el.resultsMeta.innerHTML = dict.foundMeta(total, scopedAll.length, state.usingDemo);
 
         if (total === 0) {
+          const isRu = docLang === "RU";
+          const emptyTitle = isRu ? dict.ruDocsEmptyTitle : dict.emptyTitle;
+          const emptyDesc = isRu ? dict.ruDocsEmptyDesc : dict.emptyDesc;
+          const kgSwitchHtml = isRu
+            ? `<button type="button" class="btn btn-ghost" id="emptySwitchKgBtn">${escapeHtml(dict.switchToKgBtn)}</button>`
+            : "";
           el.cardsGrid.innerHTML = `
             <div class="empty-state">
               <div class="empty-icon" aria-hidden="true">🔎</div>
-              <h2 class="empty-title">${escapeHtml(dict.emptyTitle)}</h2>
-              <p class="empty-desc">${escapeHtml(dict.emptyDesc)}</p>
-              <button type="button" class="btn btn-primary" id="emptyResetBtn">${escapeHtml(dict.resetFiltersPlain)}</button>
+              <h2 class="empty-title">${escapeHtml(emptyTitle)}</h2>
+              <p class="empty-desc">${escapeHtml(emptyDesc)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                <button type="button" class="btn btn-primary" id="emptyResetBtn">${escapeHtml(dict.resetFiltersPlain)}</button>
+                ${kgSwitchHtml}
+              </div>
             </div>`;
           const emptyBtn = document.getElementById("emptyResetBtn");
           if (emptyBtn) emptyBtn.addEventListener("click", resetFilters);
+          const switchKgBtn = document.getElementById("emptySwitchKgBtn");
+          if (switchKgBtn) switchKgBtn.addEventListener("click", () => applyLanguage("ky", true));
           el.paginationWrap.style.display = "none";
           return;
         }
 
-        el.cardsGrid.innerHTML = pageItems.map(item => {
+        const hasRuDocs = state.filteredItems.some(i => i.lang === "RU" && !i.isVideo);
+        const onlyVideosInRu = docLang === "RU" && !hasRuDocs && state.filteredItems.every(i => i.isVideo);
+        const ruNoticeHtml = onlyVideosInRu
+          ? `<div class="ru-notice-banner" role="status">
+              <span>ℹ️ ${escapeHtml(dict.ruOnlyVideosNotice)}</span>
+              <button type="button" class="btn btn-sm btn-ghost" id="ruNoticeSwitchKgBtn">${escapeHtml(dict.switchToKgBtn)}</button>
+            </div>`
+          : "";
+
+        el.cardsGrid.innerHTML = ruNoticeHtml + pageItems.map(item => {
           const typeLabel = getTypeLabel(item.typeKey, item.rawType);
           const gradeBadge = item.grade
             ? `<span class="meta-pill grade">🎓 ${escapeHtml(item.grade)}</span>`
@@ -3292,6 +3491,8 @@
           const extBadge = item.ext
             ? `<span class="ext-pill${extClass}">${extIcon}${escapeHtml(item.ext)}</span>`
             : "";
+          const langCode = item.isVideo ? "KG" : item.lang;
+          const langBadge = `<span class="lang-pill ${langCode === "RU" ? "lang-ru" : "lang-kg"}">${langCode}</span>`;
           const tagsHtml = item.tags.slice(0, 5).map(tag =>
             `<button type="button" class="tag-chip" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`
           ).join("");
@@ -3311,7 +3512,7 @@
               <span class="oyu-corner-br" aria-hidden="true"></span>
               <div class="card-top">
                 <span class="type-badge ${escapeHtml(item.typeClass)}">${escapeHtml(item.typeIcon)} ${escapeHtml(typeLabel)}</span>
-                ${extBadge}
+                <span class="card-badges-right">${langBadge}${extBadge}</span>
               </div>
 
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
@@ -3332,6 +3533,9 @@
               </div>
             </article>`;
         }).join("");
+
+        const noticeSwitchBtn = document.getElementById("ruNoticeSwitchKgBtn");
+        if (noticeSwitchBtn) noticeSwitchBtn.addEventListener("click", () => applyLanguage("ky", true));
 
         renderPagination(total, totalPages, startIdx, pageItems.length);
       }
