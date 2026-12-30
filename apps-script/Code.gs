@@ -90,21 +90,21 @@ function matchSubjectFromText_(text) {
   const s = String(text || '').toLowerCase();
   if (!s) return null;
 
-  // ДӨТ (Диндердин өнүгүү тарыхы)
-  if (/(?:^|[^а-яёөүңa-z0-9])(?:дөт|диндер(?:дин)?|дин(?:и|дер|лер)|религи[а-я]*|ислам|христиан|буддизм|синтоизм|конфуц[а-я]*)(?=$|[^а-яёөүңa-z0-9])/i.test(s)) {
-    return SUBJECT_BY_CODE.dot;
-  }
-  // Мен жана дүйнө
+  // Мен жана дүйнө (ДӨТтөн мурун текшерилет)
   if (/мен[\s_-]+жана[\s_-]+д[үу]йн[өо]|адам[\s_-]+жана[\s_-]+д[үу]йн[өо]|я[\s_-]+и[\s_-]+мир/.test(s)) {
     return SUBJECT_BY_CODE.mjd;
   }
-  // АЖК (Адам жана коом / ЧиО)
+  // АЖК (Адам жана коом / ЧиО — ДӨТтөн мурун текшерилет)
   if (/(?:^|[^а-яёөүңa-z0-9])(?:ажк|чио)(?=$|[^а-яёөүңa-z0-9])/i.test(s) || /адам[\s_-]+жана[\s_-]+коом/.test(s)) {
     return SUBJECT_BY_CODE.ajk;
   }
-  // Тарых (кыргыз тилден мурун текшерилет: мисалы «Тарых_7-класс_Кыргызстан_...»)
+  // Тарых (ДӨТтөн жана кыргыз тилден мурун текшерилет: мисалы «Тарых_Шумер_Аккад_маданияты_жана_дини»)
   if (/тарых|history|истори|байыркы|шумер|аккад|египет|ассири|месопотам|рим[\s_-]|грец|карфаген/.test(s)) {
     return SUBJECT_BY_CODE.hist;
+  }
+  // ДӨТ (Диндердин өнүгүү тарыхы)
+  if (/(?:^|[^а-яёөүңa-z0-9])(?:дөт|диндер(?:дин)?|дин(?:и|дер|лер)|религи[а-я]*|ислам|христиан|буддизм|синтоизм|конфуц[а-я]*)(?=$|[^а-яёөүңa-z0-9])/i.test(s)) {
+    return SUBJECT_BY_CODE.dot;
   }
   // Орус тили жана адабияты
   if (/орус|русск|рус[\s_-]*тил|литератур/.test(s)) {
@@ -738,13 +738,34 @@ function escapeTelegramHtml_(str) {
 
 // ============================================================================
 // 5. TELEGRAM БАСКЫЧТУУ ИЗДӨӨ БОТУ (doPost webhook — @bilimtekchesi_bot)
+// Эскертүү: бот жеке чатта (private) гана иштейт, топ/каналда жооп бербейт.
 // ============================================================================
+const BOT_DEDUP_TTL_SEC = 21600; // 6 саат (CacheService максималдуу TTL)
+
 function doPost(e) {
   try {
     if (!e || !e.postData || !e.postData.contents) {
       return okTextResponse_();
     }
     const update = JSON.parse(e.postData.contents);
+    if (!update || typeof update !== 'object') {
+      return okTextResponse_();
+    }
+
+    // Кайталануудан коргоо: бир update_id экинчи жолу иштетилбейт
+    if (update.update_id !== undefined && update.update_id !== null) {
+      try {
+        const dedupCache = CacheService.getScriptCache();
+        const dedupKey = 'tg_upd_' + String(update.update_id);
+        if (dedupCache.get(dedupKey)) {
+          return okTextResponse_();
+        }
+        dedupCache.put(dedupKey, '1', BOT_DEDUP_TTL_SEC);
+      } catch (cacheErr) {
+        Logger.log('doPost dedup кэш катасы: ' + (cacheErr && cacheErr.message ? cacheErr.message : String(cacheErr)));
+      }
+    }
+
     const token = getTelegramBotToken_();
     if (!token) {
       return okTextResponse_();
@@ -761,13 +782,24 @@ function doPost(e) {
   return okTextResponse_();
 }
 
+/**
+ * doPost(e) үчүн туруктуу жооп: HtmlService.createHtmlOutput('OK').
+ * Google Apps Script'те HtmlService көбүнчө 302 багыттоосуз түз 200 OK кайтарат.
+ * (doGet JSON API функциясындагы ContentService өзгөрүүсүз сакталган.)
+ */
 function okTextResponse_() {
-  return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+  return HtmlService.createHtmlOutput('OK');
 }
 
 function handleBotMessage_(token, msg) {
-  const chatId = msg && msg.chat && msg.chat.id;
+  const chat = msg && msg.chat;
+  const chatId = chat && chat.id;
   if (!chatId) return;
+
+  // Топтордо жана каналдарда эч кандай меню жөнөтпөө (жеке чатта гана иштейт)
+  if (chat.type !== 'private') {
+    return;
+  }
 
   const text = String(msg.text || '').trim();
   if (/^\/start(?:\s|$)/i.test(text) || /^\/search(?:\s|$)/i.test(text) || text === '/menu') {
@@ -783,7 +815,8 @@ function handleBotMessage_(token, msg) {
 
 function handleBotCallback_(token, cb) {
   const cbId = cb.id;
-  const chatId = cb.message && cb.message.chat && cb.message.chat.id;
+  const chat = cb.message && cb.message.chat;
+  const chatId = chat && chat.id;
   const messageId = cb.message && cb.message.message_id;
   const data = String(cb.data || '').trim();
 
@@ -792,7 +825,8 @@ function handleBotCallback_(token, cb) {
     callTelegramApi_(token, 'answerCallbackQuery', { callback_query_id: cbId }, false);
   } catch (e) {}
 
-  if (!chatId || !data) return;
+  // Топтордо же каналдарда билдирүү жазбай/өзгөртпөй токтотуу
+  if (!chatId || !data || !chat || chat.type !== 'private') return;
 
   let view = null;
   const parts = data.split(':');
@@ -1233,21 +1267,33 @@ function setWebhook() {
     return;
   }
   const webAppUrl = String(PropertiesService.getScriptProperties().getProperty('WEBAPP_URL') || '').trim();
-  if (!webAppUrl || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(webAppUrl)) {
-    Logger.log('ЭСКЕРТҮҮ: Script Properties ичинде WEBAPP_URL туура эмес же жок! Учурдагы /exec дарегин коюңуз.');
+  if (/\/u\/\d+\//i.test(webAppUrl)) {
+    Logger.log('ЭСКЕРТҮҮ: WEBAPP_URL ичинде «/u/0/» сыяктуу бөлүк бар! Аны алып таштап, таза https://script.google.com/macros/s/.../exec дарегин коюңуз.');
+    return;
+  }
+  if (!webAppUrl || !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(webAppUrl)) {
+    Logger.log('ЭСКЕРТҮҮ: Script Properties ичинде WEBAPP_URL туура эмес же /exec менен бүтпөйт! Учурдагы /exec дарегин коюңуз.');
     return;
   }
 
   const res = callTelegramApi_(token, 'setWebhook', {
     url: webAppUrl,
-    allowed_updates: ['message', 'callback_query']
+    allowed_updates: ['message', 'callback_query'],
+    drop_pending_updates: true
   }, false);
 
   if (res.ok) {
-    Logger.log('ИЙГИЛИКТҮҮ: Webhook байланды -> ' + webAppUrl);
+    Logger.log('ИЙГИЛИКТҮҮ: Webhook байланды (күткөн кезек тазаланды) -> ' + webAppUrl);
   } else {
     Logger.log('КАТА: setWebhook ишке ашкан жок -> ' + res.error);
   }
+}
+
+/**
+ * Telegram кезекте тыгылып калган бардык эски update'терди тазалоо үчүн жардамчы функция.
+ */
+function clearPendingUpdates() {
+  setWebhook();
 }
 
 /**
