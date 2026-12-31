@@ -81,3 +81,16 @@
 1. «Билим текчеси» (`mugalim-platforma`) же «Илим жолу» (`ILIM JOLU`) боюнча ар кандай код өзгөртүүнү баштардан мурун, алгач `git status` жана `git pull` аткар.
 2. Коддогу өзгөрүүлөр бүткөндө, колдонуучуга эскертип (же уруксаты менен) `git commit` жана `git push` аткарып, GitHub'га жүктөп тур.
 3. Google Drive'га тиешелүү сабак материалдарын ар дайым `00_ЧЕРНОВИК` же `00_ЖАНЫ_ФАЙЛДАР` тартиби боюнча иштет.
+
+## Трафикти үнөмдөө жана v3 видео эталон стандарты
+
+- Сабак комплектин (`5 KG + 4 _RU`) жана видеолорду (`C:\VideoKonveyer`) даярдоодо сөзсүз [TRAFFIC_SAVER_RULES.md](TRAFFIC_SAVER_RULES.md) эрежелерин сакта (JPEG сүрөт оптимизациясы, JSON-конфиг шаблон-скрипттер, локалдык staging, `temp` авто-тазалоо, бирдиктүү `06_output` / `standard_720p`).
+- Бардык сабак видеолору жана автордук роликтердин визуалдык стили, интро/финал рамкасы, поза/каарман тазалыгы, Spotlight Zoom, субтитр/аудио балансы жана эки экспорт режими (`standard_720p` / `master_1080p`) үчүн туруктуу эталон катары **`C:\VideoKonveyer\VIDEO_STYLE_STANDARD_V3.md`** документин колдон.
+
+## Активдүү навыктар реестри (31.12.2026)
+
+Толук реестр жана синхрондоштуруу эрежелери `G:\Мой диск\ИИ Antigravity\GEMINI.md` жана `G:\Мой диск\ИИ Antigravity\RULES.md` файлдарында сакталат:
+- **Негизги конвейер:** `antigravity-video-prompt` *(видео промпт/монтаж — Flow Music + V3 + TRAFFIC_SAVER_RULES.md негизги эталону)*, `antigravity-1-tema-5-fayl` *(эски `antigravity-slide-prompt` ордуна)*, `pinokio-image-style-router-v2` *(эски `pinokio-image-style-router` v1 ордуна)*, `antigravity-skill-sync-prompt`, `style-preferences`, `ilim-jolu-oyun-zhasoo`, `multik-zhasoo-assistant`.
+- **Предметтик жана методикалык:** `5-6-klasstardyn-taryh-sabagy-boyuncha-assistent`, `7-klass-taryh`, `8-klass-taryh`, `8-klass-zhany-taryh`, `9-klass-taryh`, `9-klass-kyrgyzstan-taryhy`, `5-klass-men-zhana-duino`, `6-klass-adam-zhana-duino`, `7-klass-adam-zhana-koom`, `8-klass-adam-zhana-koom`, `10-klass-adam-zhana-koom`, `dinderdin-onygyy-taryhy`, `ktp-zhana-sabak-plandoo`, `sabakka-dayardanoo`.
+- **Видео эталону:** `C:\VideoKonveyer\VIDEO_STYLE_STANDARD_V3.md`.
+- **Эскертме:** Биология, география, химия, физика боюнча өзүнчө предметтик навык/PDF азырынча жок.
